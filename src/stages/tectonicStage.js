@@ -60,28 +60,71 @@ export function buildTectonicStage({ ragMaps, edgeMat }) {
   mantleCard.position.set(0, 0, -0.58);
   root.add(mantleCard);
 
-  // Flux melting luminous heart inside mantle (z = -0.34, lights up sharply at S5: 42..48s)
-  const fluxMat = createPaperMaterial({
-    color: PALETTE.magmaHot,
+  // Flux melting multi-layer luminous rock zone inside mantle (z = -0.34..-0.24, lights up sharply at S5: 42..48s)
+  const fluxOuterMat = createPaperMaterial({
+    map: createPaperWashTexture("#C43612", "#7E1A0C", { seed: 57 }),
+    ragMaps,
+    emissive: "#B8340F",
+    emissiveIntensity: 0.25,
+    roughness: 0.72,
+  });
+  const fluxMidMat = createPaperMaterial({
+    map: createPaperWashTexture("#FF6E1A", "#CC320E", { seed: 58 }),
+    ragMaps,
+    emissive: "#FF571A",
+    emissiveIntensity: 0.28,
+    roughness: 0.58,
+  });
+  const fluxCoreMat = createPaperMaterial({
+    color: PALETTE.magmaCore,
     emissive: PALETTE.magmaCore,
-    emissiveIntensity: 0.2,
-    roughness: 0.55,
+    emissiveIntensity: 0.3,
+    roughness: 0.45,
   });
-  const fluxShape = shapeFromPoints([
-    [-0.55, -2.95],
-    [-0.85, -2.35],
-    [-0.35, -1.75],
-    [0.55, -1.65],
-    [0.92, -2.25],
-    [0.48, -2.92],
-  ], true);
-  const fluxCard = createPaperCard(fluxShape, {
-    depth: 0.06,
-    frontMat: fluxMat,
-    edgeMat,
-  });
-  fluxCard.position.set(0.2, 0, -0.34);
-  root.add(fluxCard);
+
+  const fluxGroup = new THREE.Group();
+  fluxGroup.position.set(0.22, -2.18, -0.34);
+  root.add(fluxGroup);
+
+  const fluxOuter = createPaperCard(
+    shapeFromPoints([
+      [-0.78, -0.58],
+      [-0.95, 0.02],
+      [-0.36, 0.62],
+      [0.48, 0.68],
+      [0.98, 0.12],
+      [0.62, -0.56],
+    ], true),
+    { depth: 0.05, frontMat: fluxOuterMat, edgeMat }
+  );
+  fluxGroup.add(fluxOuter);
+
+  const fluxMid = createPaperCard(
+    shapeFromPoints([
+      [-0.48, -0.35],
+      [-0.62, 0.04],
+      [-0.2, 0.42],
+      [0.34, 0.44],
+      [0.64, 0.06],
+      [0.36, -0.36],
+    ], true),
+    { depth: 0.04, frontMat: fluxMidMat, edgeMat: null }
+  );
+  fluxMid.position.z = 0.05;
+  fluxGroup.add(fluxMid);
+
+  const fluxCore = createPaperCard(
+    shapeFromPoints([
+      [-0.22, -0.18],
+      [-0.28, 0.06],
+      [0.02, 0.26],
+      [0.28, 0.04],
+      [0.16, -0.2],
+    ], true),
+    { depth: 0.03, frontMat: fluxCoreMat, edgeMat: null }
+  );
+  fluxCore.position.z = 0.095;
+  fluxGroup.add(fluxCore);
 
   // Ocean basin water strip above oceanic plate (z = -0.18)
   const trenchWaterMat = createPaperMaterial({
@@ -170,43 +213,43 @@ export function buildTectonicStage({ ragMaps, edgeMat }) {
   wetRimCard.position.set(0, 0, 0.02);
   slabGroup.add(wetRimCard);
 
-  // Conveyor-belt strata notches on oceanic slab so movement is visually unmistakable!
-  const notchMat = createPaperMaterial({ color: "#4B6278", ragMaps });
+  // Subtle basalt fault ribs along oceanic slab (toned closely to #2B3D4F so they read as geological layers, not dominoes)
+  const notchMat = createPaperMaterial({ color: "#384E63", ragMaps, roughness: 0.9 });
   const slabNotches = [];
   for (let i = 0; i < 8; i++) {
     const nShape = shapeFromPoints([
-      [-0.08, -0.35],
-      [0.08, -0.35],
-      [0.14, 0.02],
-      [-0.02, 0.02],
+      [-0.04, -0.36],
+      [0.04, -0.36],
+      [0.18, 0.02],
+      [0.1, 0.02],
     ]);
     const notch = createPaperCard(nShape, {
-      depth: 0.03,
+      depth: 0.02,
       frontMat: notchMat,
-      edgeMat,
+      edgeMat: null,
     });
-    notch.position.set(0, 0, 0.055);
+    notch.position.set(0, 0, 0.052);
     slabGroup.add(notch);
     slabNotches.push({ mesh: notch, offset: i / 8 });
   }
 
   // Trapped seawater pockets (riding down slab) & released water droplets rising into mantle!
   const waterDotMat = createPaperMaterial({
-    color: PALETTE.waterDrop,
-    emissive: "#48C5DC",
-    emissiveIntensity: 0.75,
-    roughness: 0.35,
+    color: "#7CE0F0",
+    emissive: "#38B6CE",
+    emissiveIntensity: 0.58,
+    roughness: 0.4,
   });
   const dropletShape = new THREE.Shape();
-  dropletShape.moveTo(0, 0.11);
-  dropletShape.quadraticCurveTo(0.085, -0.02, 0, -0.09);
-  dropletShape.quadraticCurveTo(-0.085, -0.02, 0, 0.11);
+  dropletShape.moveTo(0, 0.095);
+  dropletShape.quadraticCurveTo(0.072, -0.015, 0, -0.075);
+  dropletShape.quadraticCurveTo(-0.072, -0.015, 0, 0.095);
 
   const droplets = [];
   const rng = mulberry32(606);
   for (let i = 0; i < 12; i++) {
     const m = createPaperCard(dropletShape, {
-      depth: 0.04,
+      depth: 0.032,
       frontMat: waterDotMat,
       edgeMat,
     });
@@ -215,8 +258,9 @@ export function buildTectonicStage({ ragMaps, edgeMat }) {
     droplets.push({
       mesh: m,
       phase: i / 12,
-      jitterX: (rng() - 0.5) * 0.35,
-      scale: 0.72 + rng() * 0.45,
+      laneSpread: lerp(-0.55, 0.55, rng()),
+      arcHeight: 0.65 + rng() * 0.45,
+      scale: 0.68 + rng() * 0.35,
     });
   }
 
@@ -268,32 +312,32 @@ export function buildTectonicStage({ ragMaps, edgeMat }) {
 
     // Flux melting zone glows vibrantly when water detaches (t: 42.0 -> 58.0s), stays warmly lit after
     const fluxIgnite = smoothstep(seg(t, 42.2, 46.5));
-    const fluxHold = lerp(0.2, 1.38, fluxIgnite);
-    fluxMat.emissiveIntensity = fluxHold + Math.sin(t * 3.1) * 0.14 * fluxIgnite;
-    fluxCard.scale.setScalar(1 + 0.08 * fluxIgnite * Math.sin(t * 2.4));
+    const pulse = Math.sin(t * 3.1) * 0.12 * fluxIgnite;
+    fluxOuterMat.emissiveIntensity = lerp(0.22, 0.85, fluxIgnite) + pulse;
+    fluxMidMat.emissiveIntensity = lerp(0.28, 1.15, fluxIgnite) + pulse;
+    fluxCoreMat.emissiveIntensity = lerp(0.32, 1.38, fluxIgnite) + pulse;
+    fluxGroup.scale.setScalar(1 + 0.07 * fluxIgnite * Math.sin(t * 2.4));
 
     // Droplets ride down the -34° basalt slab, then detach upward into the mantle!
     const releaseBoost = smoothstep(seg(t, 41.2, 43.2));
     for (const d of droplets) {
-      const cycle = (t * 0.16 + d.phase) % 1;
-      // 0..0.58: riding down slab from (-2.4, -0.05) to (+0.25, -2.55)
-      // 0.58..1.0: rising vertically into flux zone (+0.25, -2.55) -> (+0.35, -1.75)
+      const cycle = (t * 0.155 + d.phase) % 1;
       let px, py, sc;
-      if (cycle < 0.58) {
-        const k = cycle / 0.58;
-        px = lerp(-2.35, 0.22, k) + d.jitterX * 0.25;
-        py = lerp(-0.18, -2.52, k);
+      if (cycle < 0.56) {
+        const k = cycle / 0.56;
+        px = lerp(-2.35, 0.22, k) + d.laneSpread * 0.14;
+        py = lerp(-0.18, -2.5, k);
         sc = d.scale;
       } else {
-        const k = (cycle - 0.58) / 0.42;
+        const k = (cycle - 0.56) / 0.44;
         const riseK = smoothstep(k);
-        px = lerp(0.22, 0.32 + d.jitterX, riseK) + Math.sin(t * 3.2 + d.phase * 12) * 0.04;
-        py = lerp(-2.52, -1.78, riseK);
-        sc = d.scale * (1 + 0.35 * releaseBoost) * (1 - Math.max(0, (k - 0.72) / 0.28));
+        px = lerp(0.22, 0.26 + d.laneSpread, riseK) + Math.sin(t * 3.0 + d.phase * 10) * 0.04;
+        py = lerp(-2.48, -2.48 + d.arcHeight, riseK);
+        sc = d.scale * (1 + 0.28 * releaseBoost) * (1 - Math.max(0, (k - 0.72) / 0.28));
       }
-      d.mesh.position.set(px, py, 0.18);
+      d.mesh.position.set(px, py, 0.18 + (d.phase * 0.04));
       d.mesh.scale.setScalar(Math.max(0.01, sc));
-      d.mesh.rotation.z = cycle < 0.58 ? -0.59 : Math.sin(t * 4 + d.phase * 8) * 0.12;
+      d.mesh.rotation.z = cycle < 0.56 ? -0.59 : Math.sin(t * 3.6 + d.phase * 8) * 0.12;
     }
   }
 

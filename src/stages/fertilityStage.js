@@ -16,10 +16,11 @@ export function buildFertilityStage({ ragMaps, edgeMat }) {
 
   const tabMat = createPaperMaterial({ color: "#4D4339", ragMaps, roughness: 0.92 });
 
-  // Solid volcanic plateau plinth at y = 0.03..0.09 so terraces and village sit firmly grounded
+  // Solid volcanic plateau plinth spanning z=-0.36..+0.96 and y=-0.05..+0.09
+  // so surface terraces connect seamlessly to the subterranean cutaway with zero gap.
   const plinthMat = createPaperMaterial({ color: "#362E28", ragMaps, roughness: 0.92 });
-  const plinth = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.1, 0.98), plinthMat);
-  plinth.position.set(0, 0.04, 0.62);
+  const plinth = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.14, 1.32), plinthMat);
+  plinth.position.set(0, 0.02, 0.30);
   plinth.castShadow = true;
   plinth.receiveShadow = true;
   root.add(plinth);
@@ -70,27 +71,35 @@ export function buildFertilityStage({ ragMaps, edgeMat }) {
   }
 
   const rainMat = createPaperMaterial({
-    color: PALETTE.waterDrop,
-    emissive: "#57B9D0",
-    emissiveIntensity: 0.45,
+    color: "#B4F0FF",
+    emissive: "#8AE0ED",
+    emissiveIntensity: 0.92,
+    roughness: 0.25,
   });
   const dropShape = shapeFromPoints([
-    [-0.015, 0],
-    [0.015, 0],
-    [0.02, 0.16],
-    [-0.01, 0.16],
+    [-0.016, 0],
+    [0.016, 0],
+    [0.022, 0.2],
+    [-0.01, 0.2],
   ]);
   const rainDrops = [];
   const rng = mulberry32(909);
   for (let i = 0; i < 28; i++) {
-    const m = createPaperCard(dropShape, { depth: 0.015, frontMat: rainMat, edgeMat: null });
+    const m = createPaperCard(dropShape, {
+      depth: 0.015,
+      frontMat: rainMat,
+      edgeMat: null,
+      castShadow: false,
+      receiveShadow: false,
+    });
+    m.rotation.z = -0.16;
     root.add(m);
     rainDrops.push({
       mesh: m,
       x: lerp(-1.25, 1.25, rng()),
       phase: rng(),
       speed: 0.72 + rng() * 0.32,
-      z: 0.36 + rng() * 0.25,
+      z: 0.42 + rng() * 0.25,
     });
   }
 
@@ -192,6 +201,8 @@ export function buildFertilityStage({ ragMaps, edgeMat }) {
     const active = smoothstep(seg(t, 86.0, 88.0));
     root.visible = state.assetMode || active > 0.01;
     if (!root.visible) return;
+    plinth.scale.set(1, 1, 1);
+    plinth.position.set(0, 0.02, 0.30);
 
     // Dark volcanic soil layer folds up smoothly (87.5 -> 90.0s)
     const fSoil = popHinge(t, 87.5, 0.8);
@@ -227,6 +238,8 @@ export function buildFertilityStage({ ragMaps, edgeMat }) {
 
     if (state.assetMode) {
       root.visible = true;
+      plinth.scale.set(0.62, 1, 0.85);
+      plinth.position.set(0, 0.02, 0.60);
       setFoldState(soilCard, 1, 1);
       cloudGroup.visible = false;
       for (const rd of rainDrops) rd.mesh.visible = false;

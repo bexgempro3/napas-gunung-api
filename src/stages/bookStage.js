@@ -125,15 +125,19 @@ export function buildBookStage({ ragMaps, edgeMat }) {
   // Volcano C (Hero Central Stratified Cone, z = -0.02)
   const cardHero = createHingedCardGroup({ width: 2.6, y: 0, z: -0.02, tabMat });
   const heroShape = shapeFromPoints([
-    [-1.45, 0],
-    [-0.78, 0.86],
-    [-0.3, 1.98],
-    [-0.14, 1.94],
-    [0.0, 1.88],
-    [0.14, 1.94],
-    [0.3, 1.98],
-    [0.82, 0.84],
-    [1.48, 0],
+    [-1.48, 0],
+    [-1.08, 0.48],
+    [-0.74, 0.92],
+    [-0.36, 1.72],
+    [-0.24, 1.98],
+    [-0.12, 1.92],
+    [0.0, 1.86],
+    [0.12, 1.92],
+    [0.24, 1.98],
+    [0.38, 1.66],
+    [0.78, 0.88],
+    [1.16, 0.44],
+    [1.50, 0],
   ]);
   const heroMesh = createPaperCard(heroShape, { depth: 0.06, frontMat: heroConeMat, edgeMat });
   cardHero.add(heroMesh);
@@ -142,16 +146,18 @@ export function buildBookStage({ ragMaps, edgeMat }) {
   // Foothill green shoulder in front of hero volcano (z = +0.24)
   const cardFoothill = createHingedCardGroup({ width: 2.3, y: 0, z: 0.24, tabMat });
   const footShape = shapeFromPoints([
-    [-1.35, 0],
-    [-0.85, 0.62],
-    [-0.25, 0.35],
-    [0.42, 0.72],
-    [1.22, 0],
+    [-1.38, 0],
+    [-0.95, 0.56],
+    [-0.45, 0.44],
+    [-0.12, 0.34],
+    [0.44, 0.68],
+    [0.98, 0.36],
+    [1.32, 0],
   ], true);
   cardFoothill.add(createPaperCard(footShape, { depth: 0.05, frontMat: foothillMat, edgeMat }));
   archGroup.add(cardFoothill);
 
-  // 3. Layered Ocean Wave Strips (z = +0.48, +0.72, +0.96)
+  // 3. Layered Ocean Wave Strips (placed cleanly in front at z = +0.48..+1.10; lower height in S10-12)
   const waveMats = [
     createPaperMaterial({ map: createPaperWashTexture("#3B8EA5", "#246175", { seed: 21 }), ragMaps }),
     createPaperMaterial({ map: createPaperWashTexture("#2F7B91", "#1B4B5C", { seed: 22 }), ragMaps }),
@@ -166,7 +172,7 @@ export function buildBookStage({ ragMaps, edgeMat }) {
     const steps = 16;
     for (let s = 0; s <= steps; s++) {
       const px = lerp(-2.05, 2.05, s / steps);
-      const py = 0.22 + (2 - i) * 0.06 + Math.sin(s * 1.15 + i * 1.7) * 0.075;
+      const py = 0.16 + (2 - i) * 0.045 + Math.sin(s * 1.15 + i * 1.7) * 0.055;
       pts.push([px, py]);
     }
     pts.push([2.05, 0]);
@@ -183,8 +189,10 @@ export function buildBookStage({ ragMaps, edgeMat }) {
   // 4. Cut-paper Clouds & Gentle Crater Steam
   const cloudMat = createPaperMaterial({
     color: PALETTE.cloudPaper,
+    emissive: "#FFF7EA",
+    emissiveIntensity: 0.22,
     ragMaps,
-    roughness: 0.92,
+    roughness: 0.9,
   });
   const clouds = [];
   const cloudDefs = [
@@ -282,9 +290,10 @@ export function buildBookStage({ ragMaps, edgeMat }) {
     const swell = breatheEnv * (0.04 + 0.055 * pulse);
     cardHero.scale.set(1 + swell * 0.5, 1 + swell * 1.15, 1);
 
-    // Waves pop up & oscillate continuously
+    // Waves pop up & oscillate continuously, then fold away smoothly before terraces occupy z=0.36..0.94
+    const waveStay = archVisibility * (1 - smoothstep(seg(t, 98.5, 100.8)));
     for (const w of waveCards) {
-      const fW = popHinge(t, 2.25 + w.idx * 0.25, 0.6) * archVisibility;
+      const fW = popHinge(t, 2.25 + w.idx * 0.25, 0.6) * waveStay;
       setFoldState(w.grp, fW, 1);
       w.grp.position.x = Math.sin(t * (1.2 + w.idx * 0.25) + w.idx * 1.4) * (0.08 + tremorS2 * 0.05);
       w.grp.position.y = Math.cos(t * 1.6 + w.idx * 2.1) * 0.022;

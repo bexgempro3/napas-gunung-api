@@ -8,25 +8,37 @@ import {
 } from "../paperMesh.js";
 import { createPaperWashTexture } from "../textures.js";
 
+function makeScallopedCloudShape(r = 0.45) {
+  const s = new THREE.Shape();
+  s.moveTo(-r * 0.95, -r * 0.15);
+  s.quadraticCurveTo(-r * 1.1, r * 0.45, -r * 0.48, r * 0.52);
+  s.quadraticCurveTo(-r * 0.18, r * 0.96, r * 0.25, r * 0.65);
+  s.quadraticCurveTo(r * 0.82, r * 0.78, r * 0.92, r * 0.2);
+  s.quadraticCurveTo(r * 1.05, -r * 0.25, r * 0.48, -r * 0.35);
+  s.quadraticCurveTo(0, -r * 0.55, -r * 0.52, -r * 0.34);
+  s.quadraticCurveTo(-r * 0.85, -r * 0.32, -r * 0.95, -r * 0.15);
+  s.closePath();
+  return s;
+}
+
 export function buildMagmaStage({ ragMaps, edgeMat }) {
   const root = new THREE.Group();
   root.name = "magmaStage";
 
-  // 1. Cutaway Magma Chamber & Vertical Conduit Backdrop (z = +0.04, strictly in front of crust z=-0.10)
   const scorchedMat = createPaperMaterial({
     map: createPaperWashTexture("#47261E", "#241414", { seed: 71, strata: true }),
     ragMaps,
     roughness: 0.9,
   });
 
-  // Left and right conduit frame jaws framing the vertical channel around x = 0, y: -0.7 .. +1.9
+  // Left and right conduit frame jaws framing the vertical channel around x = 0
   const leftJaw = createPaperCard(
     shapeFromPoints([
-      [-1.35, -0.1],
-      [-0.24, -0.1],
-      [-0.14, 1.92],
-      [-0.32, 1.95],
-      [-0.85, 0.85],
+      [-1.35, -0.12],
+      [-0.25, -0.12],
+      [-0.16, 1.94],
+      [-0.36, 1.96],
+      [-0.86, 0.85],
     ]),
     { depth: 0.04, frontMat: scorchedMat, edgeMat }
   );
@@ -35,49 +47,51 @@ export function buildMagmaStage({ ragMaps, edgeMat }) {
 
   const rightJaw = createPaperCard(
     shapeFromPoints([
-      [0.24, -0.1],
-      [1.35, -0.1],
+      [0.25, -0.12],
+      [1.35, -0.12],
       [0.88, 0.84],
-      [0.32, 1.95],
-      [0.14, 1.92],
+      [0.36, 1.96],
+      [0.16, 1.94],
     ]),
     { depth: 0.04, frontMat: scorchedMat, edgeMat }
   );
   rightJaw.position.set(0, 0, 0.06);
   root.add(rightJaw);
 
-  // Glowing Magma Chamber & Rising Conduit Core (z = +0.10, glowing >= 1.15 for selective bloom)
+  // Rich marbled magma chamber & column materials (textured, controlled bloom so color stays vibrant orange-red)
   const magmaMat = createPaperMaterial({
-    color: PALETTE.magmaHot,
-    emissive: PALETTE.magmaHot,
-    emissiveIntensity: 1.35,
-    roughness: 0.38,
+    map: createPaperWashTexture("#FF6B24", "#A8210A", { seed: 76, strata: true, strataCount: 5 }),
+    ragMaps,
+    emissive: "#E84010",
+    emissiveIntensity: 0.62,
+    roughness: 0.45,
   });
   const magmaCoreMat = createPaperMaterial({
-    color: PALETTE.magmaCore,
-    emissive: PALETTE.magmaCore,
-    emissiveIntensity: 1.55,
-    roughness: 0.3,
+    map: createPaperWashTexture("#FFB840", "#E84912", { seed: 77, strata: false }),
+    ragMaps,
+    emissive: "#FF7B1C",
+    emissiveIntensity: 0.72,
+    roughness: 0.35,
   });
 
   const chamberShape = shapeFromPoints([
-    [-0.68, -0.82],
-    [-0.82, -0.45],
-    [-0.35, -0.12],
-    [0.35, -0.12],
-    [0.82, -0.45],
-    [0.68, -0.82],
+    [-0.72, -0.82],
+    [-0.86, -0.42],
+    [-0.36, -0.10],
+    [0.36, -0.10],
+    [0.86, -0.42],
+    [0.72, -0.82],
     [0.0, -0.96],
   ], true);
   const chamberMesh = createPaperCard(chamberShape, {
-    depth: 0.03,
+    depth: 0.035,
     frontMat: magmaMat,
-    edgeMat: null,
+    edgeMat,
   });
-  chamberMesh.position.set(0.05, 0, 0.10);
+  chamberMesh.position.set(0.02, 0, 0.10);
   root.add(chamberMesh);
 
-  // Rising magma column inside conduit (scales vertically as pressure rises S7)
+  // Rising magma column inside conduit
   const columnGroup = new THREE.Group();
   columnGroup.position.set(0, -0.16, 0.115);
   root.add(columnGroup);
@@ -94,54 +108,60 @@ export function buildMagmaStage({ ragMaps, edgeMat }) {
   });
   columnGroup.add(colMesh);
 
-  // 2. Buoyant Magma Blobs rising from flux zone (y=-2.2) into chamber (y=-0.55)
+  // Buoyant Magma Blobs rising neatly behind chamber front face (z = 0.082)
   const blobs = [];
   const rng = mulberry32(808);
-  const blobShape = new THREE.Shape();
-  blobShape.absarc(0, 0, 0.13, 0, Math.PI * 2, false);
-  for (let i = 0; i < 12; i++) {
+  const blobShape = shapeFromPoints([
+    [-0.08, -0.04],
+    [-0.06, 0.06],
+    [0.01, 0.10],
+    [0.07, 0.05],
+    [0.08, -0.05],
+    [0.0, -0.09],
+  ], true);
+  for (let i = 0; i < 10; i++) {
     const m = createPaperCard(blobShape, {
-      depth: 0.04,
+      depth: 0.03,
       frontMat: i % 2 === 0 ? magmaMat : magmaCoreMat,
       edgeMat,
     });
     root.add(m);
     blobs.push({
       mesh: m,
-      phase: i / 12,
-      xOff: (rng() - 0.5) * 0.42,
-      baseScale: 0.6 + rng() * 0.75,
+      phase: i / 10,
+      xOff: (rng() - 0.5) * 0.65,
+      baseScale: 0.65 + rng() * 0.45,
     });
   }
 
-  // 3. Dissolved Gas Bubbles expanding up conduit (S7: 61s -> 79.6s)
+  // Distinct Dissolved Gas Bubbles expanding up conduit (z = 0.15)
   const bubbleMat = createPaperMaterial({
-    color: "#FFF4CC",
-    emissive: "#FFD670",
-    emissiveIntensity: 1.35,
-    roughness: 0.25,
+    color: "#FFF1BD",
+    emissive: "#FFD060",
+    emissiveIntensity: 0.92,
+    roughness: 0.3,
   });
   const bubbleShape = new THREE.Shape();
-  bubbleShape.absarc(0, 0, 0.12, 0, Math.PI * 2, false);
+  bubbleShape.absarc(0, 0, 0.065, 0, Math.PI * 2, false);
   const gasBubbles = [];
-  for (let i = 0; i < 24; i++) {
+  for (let i = 0; i < 18; i++) {
     const m = createPaperCard(bubbleShape, {
-      depth: 0.03,
+      depth: 0.02,
       frontMat: bubbleMat,
-      edgeMat: null,
+      edgeMat: createPaperMaterial({ color: "#D9601A", roughness: 0.6 }),
     });
     root.add(m);
     gasBubbles.push({
       mesh: m,
-      phase: i / 24,
-      laneX: (rng() - 0.5) * 0.18,
-      speed: 0.24 + rng() * 0.14,
+      phase: i / 18,
+      laneX: lerp(-0.1, 0.1, (i % 5) / 4),
+      speed: 0.21 + (i % 4) * 0.035,
     });
   }
 
-  // 4. Summit Breathing Dome Cap (seals crater before eruption, swells S8, blasts off at 80.37s)
+  // Summit Breathing Dome Cap seated cleanly into jaw top (no floating gap!)
   const domeGroup = new THREE.Group();
-  domeGroup.position.set(0, 1.92, 0.175);
+  domeGroup.position.set(0, 1.84, 0.145);
   root.add(domeGroup);
   const domeMat = createPaperMaterial({
     map: createPaperWashTexture("#8A4F34", "#542C1F", { seed: 73 }),
@@ -149,82 +169,89 @@ export function buildMagmaStage({ ragMaps, edgeMat }) {
   });
   const domeMesh = createPaperCard(
     shapeFromPoints([
-      [-0.32, 0],
-      [-0.16, 0.22],
-      [0.16, 0.22],
-      [0.32, 0],
+      [-0.38, -0.02],
+      [-0.22, 0.22],
+      [0.0, 0.28],
+      [0.22, 0.22],
+      [0.38, -0.02],
     ], true),
     { depth: 0.06, frontMat: domeMat, edgeMat }
   );
   domeGroup.add(domeMesh);
 
-  // 5. Cut-Paper Eruption Plume, Pressure Rings & Embers (triggered at 80.37s!)
+  // Scalloped Multi-Plane Cut-Paper Eruption Plume (S9)
   const plumeGroup = new THREE.Group();
-  plumeGroup.position.set(0, 1.98, 0.22);
+  plumeGroup.position.set(0, 1.94, 0.22);
   root.add(plumeGroup);
 
-  const ashMat = createPaperMaterial({
-    map: createPaperWashTexture("#3B3438", "#1E1B1E", { seed: 74 }),
+  const ashOuterMat = createPaperMaterial({
+    map: createPaperWashTexture("#423A3E", "#231E22", { seed: 74 }),
     ragMaps,
-    emissive: "#691E0D",
-    emissiveIntensity: 0.45,
+    emissive: "#591A0C",
+    emissiveIntensity: 0.35,
   });
+  const ashUnderGlowMat = createPaperMaterial({
+    map: createPaperWashTexture("#D94B1A", "#7A200E", { seed: 75 }),
+    ragMaps,
+    emissive: "#FF571A",
+    emissiveIntensity: 0.58,
+  });
+
   const plumeClouds = [];
   const plumeDefs = [
-    { x: 0, y: 0.35, z: -0.04, r: 0.48, vy: 1.55, vx: 0.0 },
-    { x: -0.28, y: 0.25, z: 0.04, r: 0.42, vy: 1.35, vx: -0.45 },
-    { x: 0.28, y: 0.25, z: 0.08, r: 0.44, vy: 1.4, vx: 0.48 },
-    { x: -0.14, y: 0.55, z: 0.14, r: 0.56, vy: 1.85, vx: -0.22 },
-    { x: 0.16, y: 0.58, z: 0.18, r: 0.54, vy: 1.9, vx: 0.25 },
-    { x: 0.0, y: 0.72, z: 0.24, r: 0.68, vy: 2.15, vx: 0.02 },
+    { x: 0.0, y: 0.32, z: -0.04, r: 0.44, vy: 1.45, vx: 0.0, mat: ashUnderGlowMat },
+    { x: -0.34, y: 0.32, z: 0.03, r: 0.42, vy: 1.32, vx: -0.44, mat: ashOuterMat },
+    { x: 0.34, y: 0.32, z: 0.07, r: 0.44, vy: 1.38, vx: 0.46, mat: ashOuterMat },
+    { x: -0.16, y: 0.62, z: 0.13, r: 0.56, vy: 1.78, vx: -0.22, mat: ashUnderGlowMat },
+    { x: 0.18, y: 0.64, z: 0.17, r: 0.54, vy: 1.84, vx: 0.24, mat: ashOuterMat },
+    { x: 0.0, y: 0.85, z: 0.23, r: 0.68, vy: 2.05, vx: 0.02, mat: ashOuterMat },
   ];
   for (const pd of plumeDefs) {
-    const pShape = new THREE.Shape();
-    pShape.absarc(0, 0, pd.r, 0, Math.PI * 2, false);
-    const mesh = createPaperCard(pShape, { depth: 0.05, frontMat: ashMat, edgeMat });
+    const pShape = makeScallopedCloudShape(pd.r);
+    const mesh = createPaperCard(pShape, { depth: 0.045, frontMat: pd.mat, edgeMat });
     plumeGroup.add(mesh);
     plumeClouds.push({ mesh, ...pd });
   }
 
-  // Shockwave pressure rings
+  // Thin crisp radial shockwave arcs (delicate museum drafting accent instead of thick bullseyes)
   const ringMat = new THREE.MeshBasicMaterial({
     color: PALETTE.paperEdge,
     transparent: true,
-    opacity: 0.85,
+    opacity: 0.42,
     side: THREE.DoubleSide,
   });
   const rings = [];
-  for (let i = 0; i < 3; i++) {
-    const rMesh = new THREE.Mesh(new THREE.RingGeometry(0.32, 0.37, 40), ringMat.clone());
-    rMesh.position.set(0, 0.15, 0.26 + i * 0.03);
+  for (let i = 0; i < 2; i++) {
+    const rMesh = new THREE.Mesh(new THREE.RingGeometry(0.45, 0.475, 48), ringMat.clone());
+    rMesh.position.set(0, 0.2, 0.28 + i * 0.02);
     plumeGroup.add(rMesh);
-    rings.push({ mesh: rMesh, delay: i * 0.32 });
+    rings.push({ mesh: rMesh, delay: i * 0.28 });
   }
 
-  // 32 deterministic flying ember chips
+  // 28 deterministic flying ember chips
   const emberShape = shapeFromPoints([
-    [-0.04, -0.05],
-    [0.05, -0.02],
-    [0.02, 0.06],
-    [-0.05, 0.03],
+    [-0.035, -0.045],
+    [0.045, -0.015],
+    [0.015, 0.055],
+    [-0.045, 0.025],
   ]);
   const embers = [];
-  for (let i = 0; i < 32; i++) {
+  for (let i = 0; i < 28; i++) {
     const em = createPaperCard(emberShape, {
-      depth: 0.025,
+      depth: 0.022,
       frontMat: magmaCoreMat,
       edgeMat: null,
     });
     plumeGroup.add(em);
-    const angle = lerp(-0.95, 0.95, rng());
-    const speed = 2.2 + rng() * 2.4;
+    const angle = lerp(-0.92, 0.92, rng());
+    const speed = 2.1 + rng() * 2.3;
     embers.push({
       mesh: em,
       vx: Math.sin(angle) * speed,
-      vy: Math.cos(angle) * speed * 1.15,
-      z: (rng() - 0.5) * 0.35,
+      vy: Math.cos(angle) * speed * 1.12,
+      z: (rng() - 0.5) * 0.3,
       spin: (rng() - 0.5) * 8.0,
-      delay: rng() * 0.45,
+      delay: rng() * 0.42,
     });
   }
 
@@ -239,7 +266,6 @@ export function buildMagmaStage({ ragMaps, edgeMat }) {
     root.visible = state.assetMode || cutawayActive > 0.01;
     if (!root.visible) return;
 
-    // Chamber & conduit reveal during S5-S9, soft fade during S10-S12 (keeps subtle chamber pulse in S12!)
     const overviewReturn = smoothstep(seg(t, 105.0, 108.5));
     const showCutaway = clamp(conduitVisible + overviewReturn * 0.85, 0, 1);
 
@@ -249,65 +275,58 @@ export function buildMagmaStage({ ragMaps, edgeMat }) {
     const chamberSwell = 0.85 + 0.25 * smoothstep(seg(t, 54.0, 60.5));
     chamberMesh.scale.setScalar(chamberSwell);
 
-    // Rising buoyant magma blobs from flux zone (-2.2) into chamber (-0.55)
+    // Rising magma blobs behind chamber card (between flux zone y=-2.15 and chamber y=-0.65)
     const blobActive = smoothstep(seg(t, 46.5, 49.0));
     for (const b of blobs) {
-      const cycle = (t * 0.24 + b.phase) % 1;
+      const cycle = (t * 0.23 + b.phase) % 1;
       b.mesh.visible = blobActive > 0.02 && (conduitVisible > 0.02 || overviewReturn > 0.05);
       b.mesh.position.set(
-        0.15 + b.xOff * (1 - cycle * 0.65) + Math.sin(t * 2.5 + b.phase * 10) * 0.04,
-        lerp(-2.25, -0.52, smoothstep(cycle)),
-        0.145
+        0.12 + b.xOff * (1 - cycle * 0.65) + Math.sin(t * 2.3 + b.phase * 9) * 0.04,
+        lerp(-2.15, -0.68, smoothstep(cycle)),
+        0.075
       );
-      const fadeEnd = 1 - smoothstep(seg(cycle, 0.82, 1.0));
+      const fadeEnd = 1 - smoothstep(seg(cycle, 0.8, 1.0));
       b.mesh.scale.setScalar(b.baseScale * blobActive * fadeEnd);
     }
 
-    // Rising magma column up vertical shaft (60.9 -> 74.2)
     const riseFrac = smoothstep(seg(t, 60.8, 73.8));
     const columnScaleY = lerp(0.18, 1.02, riseFrac);
     columnGroup.visible = showCutaway > 0.05 && riseFrac > 0.01;
     columnGroup.scale.set(1, columnScaleY, 1);
 
-    // Gas bubbles expanding exponentially near top (61.3 -> 80.3)
     const bubbleShow = smoothstep(seg(t, 61.0, 63.0)) * (1 - smoothstep(seg(t, 82.0, 84.5)));
     for (const gb of gasBubbles) {
       gb.mesh.visible = bubbleShow > 0.02;
       const cycle = (t * gb.speed + gb.phase) % 1;
-      const yPos = lerp(-0.55, 1.92, cycle);
-      const heightRatio = clamp((yPos + 0.55) / 2.47, 0, 1);
-      // Exponential gas expansion as pressure drops near top!
-      const radiusScale = lerp(0.24, 1.15, heightRatio * heightRatio) * bubbleShow;
-      gb.mesh.position.set(gb.laneX * (1 - heightRatio * 0.35), yPos, 0.155);
+      const yPos = lerp(-0.52, 1.88, cycle);
+      const heightRatio = clamp((yPos + 0.52) / 2.4, 0, 1);
+      const radiusScale = lerp(0.32, 1.25, heightRatio * heightRatio) * bubbleShow;
+      gb.mesh.position.set(gb.laneX * (1 - heightRatio * 0.35), yPos, 0.15);
       gb.mesh.scale.setScalar(radiusScale);
     }
 
-    // Breathing Summit Dome (swells 74.2..79.61, pauses still 79.61..80.37, blasts open 80.37!)
     const isBeforeErupt = t < 80.37;
-    domeGroup.visible =
-      showCutaway > 0.05 &&
-      (isBeforeErupt || t < 82.0);
+    domeGroup.visible = showCutaway > 0.05 && (isBeforeErupt || t < 82.0);
     if (isBeforeErupt) {
       const swell = smoothstep(seg(t, 74.2, 79.5));
       const breath = 0.5 + 0.5 * Math.sin((t - 74.2) * 2.2);
-      const amt = swell * (0.1 + 0.18 * breath);
-      domeGroup.position.y = 1.92 + amt * 0.45;
-      domeGroup.scale.set(1 + amt * 0.4, 1 + amt * 0.9, 1);
+      const amt = swell * (0.08 + 0.16 * breath);
+      domeGroup.position.y = 1.84 + amt * 0.4;
+      domeGroup.scale.set(1 + amt * 0.35, 1 + amt * 0.85, 1);
       domeGroup.rotation.z = 0;
     } else {
       const dt = t - 80.37;
-      domeGroup.position.y = 1.92 + dt * 3.8 - 2.4 * dt * dt;
+      domeGroup.position.y = 1.84 + dt * 3.8 - 2.4 * dt * dt;
       domeGroup.position.x = -0.35 * dt;
       domeGroup.rotation.z = dt * 2.6;
       domeGroup.scale.setScalar(Math.max(0.01, 1 - dt * 0.55));
     }
 
-    // Climax Eruption Plume & Embers (t >= 80.37s -> settles by 91s)
     const dtErupt = t - 80.37;
     const eruptFadeOut = 1 - smoothstep(seg(t, 87.0, 91.5));
     plumeGroup.visible = dtErupt >= 0 && eruptFadeOut > 0.01;
     eruptPointLight.intensity =
-      dtErupt >= 0 ? 4.5 * Math.exp(-dtErupt * 0.55) * eruptFadeOut : 0;
+      dtErupt >= 0 ? 4.2 * Math.exp(-dtErupt * 0.55) * eruptFadeOut : 0;
 
     if (plumeGroup.visible) {
       for (const pc of plumeClouds) {
@@ -315,16 +334,16 @@ export function buildMagmaStage({ ragMaps, edgeMat }) {
         const driftY = pc.y + pc.vy * Math.pow(dtErupt, 0.72) * 0.75;
         const driftX = pc.x + pc.vx * Math.pow(dtErupt, 0.78);
         pc.mesh.position.set(driftX, driftY, pc.z);
-        pc.mesh.scale.setScalar((0.35 + 1.05 * grow) * eruptFadeOut);
+        pc.mesh.scale.setScalar((0.35 + 1.0 * grow) * eruptFadeOut);
       }
 
       for (const rg of rings) {
         const rdt = dtErupt - rg.delay;
-        rg.mesh.visible = rdt > 0 && rdt < 2.2;
+        rg.mesh.visible = rdt > 0 && rdt < 1.8;
         if (rg.mesh.visible) {
-          const prog = rdt / 2.2;
-          rg.mesh.scale.setScalar(0.5 + prog * 4.8);
-          rg.mesh.material.opacity = (1 - prog) * 0.8 * eruptFadeOut;
+          const prog = rdt / 1.8;
+          rg.mesh.scale.setScalar(0.5 + prog * 4.5);
+          rg.mesh.material.opacity = (1 - prog) * 0.42 * eruptFadeOut;
         }
       }
 
@@ -350,20 +369,20 @@ export function buildMagmaStage({ ragMaps, edgeMat }) {
       columnGroup.visible = true;
       columnGroup.scale.set(1, 0.88, 1);
       domeGroup.visible = true;
-      domeGroup.position.set(0, 1.92, 0.15);
+      domeGroup.position.set(0, 1.84, 0.145);
       domeGroup.scale.setScalar(1);
       domeGroup.rotation.z = 0;
       plumeGroup.visible = false;
       eruptPointLight.intensity = 0;
       for (const b of blobs) {
         b.mesh.visible = true;
-        b.mesh.position.set(0.12 + b.xOff * 0.4, lerp(-1.8, -0.6, b.phase), 0.12);
+        b.mesh.position.set(0.05 + b.xOff * 0.45, lerp(-1.8, -0.75, b.phase), 0.075);
         b.mesh.scale.setScalar(b.baseScale);
       }
       for (const gb of gasBubbles) {
         gb.mesh.visible = true;
-        gb.mesh.position.set(gb.laneX * 0.6, lerp(-0.3, 1.6, gb.phase), 0.14);
-        gb.mesh.scale.setScalar(0.4 + gb.phase * 0.65);
+        gb.mesh.position.set(gb.laneX * 0.8, lerp(-0.35, 1.55, gb.phase), 0.15);
+        gb.mesh.scale.setScalar(0.42 + gb.phase * 0.72);
       }
     }
   }
