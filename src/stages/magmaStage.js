@@ -261,7 +261,7 @@ export function buildMagmaStage({ ragMaps, edgeMat }) {
 
   function update(t, state = {}) {
     const conduitVisible =
-      smoothstep(seg(t, 45.0, 48.0)) * (1 - smoothstep(seg(t, 88.5, 91.5)));
+      smoothstep(seg(t, 45.0, 48.0)) * (1 - smoothstep(seg(t, 85.2, 87.6)));
     const cutawayActive = smoothstep(seg(t, 43.0, 45.5));
     root.visible = state.assetMode || cutawayActive > 0.01;
     if (!root.visible) return;
@@ -269,8 +269,10 @@ export function buildMagmaStage({ ragMaps, edgeMat }) {
     const overviewReturn = smoothstep(seg(t, 105.0, 108.5));
     const showCutaway = clamp(conduitVisible + overviewReturn * 0.85, 0, 1);
 
-    leftJaw.visible = showCutaway > 0.02;
-    rightJaw.visible = showCutaway > 0.02;
+    // Conduit jaws & vertical magma shaft close out after eruption (S10+) so S12 keeps the mountain lush,
+    // while the subterranean magma chamber & rising magma blobs remain visible beneath the plinth!
+    leftJaw.visible = conduitVisible > 0.02;
+    rightJaw.visible = conduitVisible > 0.02;
     chamberMesh.visible = showCutaway > 0.02;
     const chamberSwell = 0.85 + 0.25 * smoothstep(seg(t, 54.0, 60.5));
     chamberMesh.scale.setScalar(chamberSwell);
@@ -279,7 +281,7 @@ export function buildMagmaStage({ ragMaps, edgeMat }) {
     const blobActive = smoothstep(seg(t, 46.5, 49.0));
     for (const b of blobs) {
       const cycle = (t * 0.23 + b.phase) % 1;
-      b.mesh.visible = blobActive > 0.02 && (conduitVisible > 0.02 || overviewReturn > 0.05);
+      b.mesh.visible = blobActive > 0.02 && showCutaway > 0.02;
       b.mesh.position.set(
         0.12 + b.xOff * (1 - cycle * 0.65) + Math.sin(t * 2.3 + b.phase * 9) * 0.04,
         lerp(-2.15, -0.68, smoothstep(cycle)),
@@ -291,7 +293,7 @@ export function buildMagmaStage({ ragMaps, edgeMat }) {
 
     const riseFrac = smoothstep(seg(t, 60.8, 73.8));
     const columnScaleY = lerp(0.18, 1.02, riseFrac);
-    columnGroup.visible = showCutaway > 0.05 && riseFrac > 0.01;
+    columnGroup.visible = conduitVisible > 0.05 && riseFrac > 0.01;
     columnGroup.scale.set(1, columnScaleY, 1);
 
     const bubbleShow = smoothstep(seg(t, 61.0, 63.0)) * (1 - smoothstep(seg(t, 82.0, 84.5)));
@@ -306,18 +308,17 @@ export function buildMagmaStage({ ragMaps, edgeMat }) {
     }
 
     const isBeforeErupt = t < 80.37;
-    domeGroup.visible = showCutaway > 0.05 && (isBeforeErupt || t < 82.0);
+    domeGroup.visible = conduitVisible > 0.05 && (isBeforeErupt || t < 82.0);
     if (isBeforeErupt) {
       const swell = smoothstep(seg(t, 74.2, 79.5));
       const breath = 0.5 + 0.5 * Math.sin((t - 74.2) * 2.2);
       const amt = swell * (0.08 + 0.16 * breath);
-      domeGroup.position.y = 1.84 + amt * 0.4;
+      domeGroup.position.set(0, 1.84 + amt * 0.4, 0.145);
       domeGroup.scale.set(1 + amt * 0.35, 1 + amt * 0.85, 1);
       domeGroup.rotation.z = 0;
     } else {
       const dt = t - 80.37;
-      domeGroup.position.y = 1.84 + dt * 3.8 - 2.4 * dt * dt;
-      domeGroup.position.x = -0.35 * dt;
+      domeGroup.position.set(-0.35 * dt, 1.84 + dt * 3.8 - 2.4 * dt * dt, 0.145);
       domeGroup.rotation.z = dt * 2.6;
       domeGroup.scale.setScalar(Math.max(0.01, 1 - dt * 0.55));
     }

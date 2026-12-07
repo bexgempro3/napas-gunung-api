@@ -2,10 +2,10 @@ export const FILM_DUR = 118.0;
 
 export const EVENTS = [
   { t: 0.15, type: "book_open", v: 0.85, pan: 0.0 },
-  { t: 1.05, type: "fold_pop", v: 0.72, pan: -0.22 },
-  { t: 1.55, type: "fold_pop", v: 0.78, pan: 0.18 },
-  { t: 2.05, type: "fold_pop", v: 0.9, pan: 0.0 },
-  { t: 2.45, type: "fold_pop", v: 0.75, pan: -0.1 },
+  { t: 0.65, type: "fold_pop", v: 0.72, pan: -0.22 },
+  { t: 1.05, type: "fold_pop", v: 0.78, pan: 0.18 },
+  { t: 1.45, type: "fold_pop", v: 0.9, pan: 0.0 },
+  { t: 1.85, type: "fold_pop", v: 0.75, pan: -0.1 },
   { t: 2.95, type: "callout_tick", v: 0.55, pan: -0.15 },
   { t: 7.75, type: "seismic_pulse", v: 0.85, pan: 0.0 },
   { t: 13.45, type: "cutaway_slide", v: 0.92, pan: 0.0 },

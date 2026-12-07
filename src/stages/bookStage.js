@@ -245,11 +245,12 @@ export function buildBookStage({ ragMaps, edgeMat }) {
   root.add(crackStrip);
 
   function update(t, state = {}) {
-    // Book opening in S1 (0.0 -> 1.15s)
-    const bookOpen = smoothstep(seg(t, 0.05, 1.1));
-    // Closed book rests upright/tilted slightly, opens flat to 0 rad
-    leftWing.rotation.z = lerp(Math.PI * 0.48, 0, bookOpen);
-    rightWing.rotation.z = lerp(-Math.PI * 0.48, 0, bookOpen);
+    // Book opens cleanly like a real pop-up folio from closed (rightWing folded onto leftWing)
+    // to flat open spread (0.05s -> 0.85s) so the embossed cover is visible right in the 0-1s hook!
+    const bookOpen = smoothstep(seg(t, 0.05, 0.85));
+    leftWing.rotation.z = 0;
+    rightWing.rotation.z = lerp(Math.PI * 0.94, 0, bookOpen);
+    rightWing.position.y = 0.03 + 0.095 * (1 - bookOpen);
 
     // Book splits open permanently once the subterranean cross-section opens (t >= 13.0s)
     // so S12 full overview reveals both surface island and subterranean engine unobstructed.
@@ -258,19 +259,19 @@ export function buildBookStage({ ragMaps, edgeMat }) {
     rightWing.position.x = lerp(0.12, 2.95, splitOut);
     bookGroup.visible = splitOut < 0.99;
 
-    // Pop-up archipelago cards fold up cleanly in S1 (1.1s .. 3.4s),
+    // Pop-up archipelago cards fold up cleanly in S1 (0.70s .. 2.85s),
     // retract during deep underground shots (13.4 .. 86.0),
     // and re-open cleanly for S10-S12!
     const archVisibility = 1 - smoothstep(seg(t, 13.4, 15.0)) * (1 - smoothstep(seg(t, 85.5, 87.5)));
     archGroup.visible = archVisibility > 0.01;
-    // Slight hide of front mountain center during cutaway/conduit shots so cutaway is crystal clear
-    const heroFade = 1 - smoothstep(seg(t, 13.4, 14.6)) * (1 - smoothstep(seg(t, 74.0, 75.5)));
+    // Hide hero front mountain during cutaway/conduit shots, restoring calmly in S10+
+    const heroFade = 1 - smoothstep(seg(t, 13.4, 14.6)) * (1 - smoothstep(seg(t, 85.5, 87.5)));
     const footFade = archVisibility * (1 - smoothstep(seg(t, 99.5, 102.0)));
 
-    const fBack = popHinge(t, 1.05, 0.7) * archVisibility;
-    const fMid = popHinge(t, 1.55, 0.7) * archVisibility;
-    const fHero = popHinge(t, 2.05, 0.75) * heroFade;
-    const fFoot = popHinge(t, 2.45, 0.65) * footFade;
+    const fBack = popHinge(t, 0.65, 0.65) * archVisibility;
+    const fMid = popHinge(t, 1.05, 0.65) * archVisibility;
+    const fHero = popHinge(t, 1.45, 0.72) * heroFade;
+    const fFoot = popHinge(t, 1.85, 0.65) * footFade;
 
     setFoldState(cardBack, fBack, -1);
     setFoldState(cardMidLeft, fMid, -1);
@@ -293,7 +294,7 @@ export function buildBookStage({ ragMaps, edgeMat }) {
     // Waves pop up & oscillate continuously, then fold away smoothly before terraces occupy z=0.36..0.94
     const waveStay = archVisibility * (1 - smoothstep(seg(t, 98.5, 100.8)));
     for (const w of waveCards) {
-      const fW = popHinge(t, 2.25 + w.idx * 0.25, 0.6) * waveStay;
+      const fW = popHinge(t, 1.7 + w.idx * 0.22, 0.58) * waveStay;
       setFoldState(w.grp, fW, 1);
       w.grp.position.x = Math.sin(t * (1.2 + w.idx * 0.25) + w.idx * 1.4) * (0.08 + tremorS2 * 0.05);
       w.grp.position.y = Math.cos(t * 1.6 + w.idx * 2.1) * 0.022;
@@ -301,7 +302,7 @@ export function buildBookStage({ ragMaps, edgeMat }) {
 
     // Drifting clouds
     for (const c of clouds) {
-      const pop = smoothstep(seg(t, 2.2 + c.seed * 0.2, 3.0 + c.seed * 0.2)) * archVisibility;
+      const pop = smoothstep(seg(t, 1.7 + c.seed * 0.2, 2.5 + c.seed * 0.2)) * archVisibility;
       c.mesh.visible = pop > 0.01;
       const wrappedX = ((c.x + c.speed * t + 2.4) % 4.8) - 2.4;
       c.mesh.position.x = wrappedX;
@@ -311,7 +312,7 @@ export function buildBookStage({ ragMaps, edgeMat }) {
 
     // Gentle crater steam puffs (active during calm S1-S2 & post-eruption S11-S12)
     const steamOn =
-      smoothstep(seg(t, 2.8, 3.8)) *
+      smoothstep(seg(t, 2.3, 3.2)) *
       (1 - smoothstep(seg(t, 13.0, 14.0))) +
       smoothstep(seg(t, 102.0, 104.0)) * 0.65;
     for (const p of steamPuffs) {
@@ -335,8 +336,8 @@ export function buildBookStage({ ragMaps, edgeMat }) {
       bookGroup.visible = true;
       leftWing.rotation.z = 0;
       rightWing.rotation.z = 0;
-      leftWing.position.x = -0.12;
-      rightWing.position.x = 0.12;
+      leftWing.position.set(-0.12, 0.03, 0);
+      rightWing.position.set(0.12, 0.03, 0);
       archGroup.visible = true;
       archGroup.position.set(0, 0.09, 0);
       setFoldState(cardBack, 1, -1);
