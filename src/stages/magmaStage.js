@@ -213,16 +213,16 @@ export function buildMagmaStage({ ragMaps, edgeMat }) {
     plumeClouds.push({ mesh, ...pd });
   }
 
-  // Thin crisp radial shockwave arcs (delicate museum drafting accent instead of thick bullseyes)
+  // Thin delicate pressure wave arcs
   const ringMat = new THREE.MeshBasicMaterial({
     color: PALETTE.paperEdge,
     transparent: true,
-    opacity: 0.42,
+    opacity: 0.28,
     side: THREE.DoubleSide,
   });
   const rings = [];
   for (let i = 0; i < 2; i++) {
-    const rMesh = new THREE.Mesh(new THREE.RingGeometry(0.45, 0.475, 48), ringMat.clone());
+    const rMesh = new THREE.Mesh(new THREE.RingGeometry(0.46, 0.474, 48), ringMat.clone());
     rMesh.position.set(0, 0.2, 0.28 + i * 0.02);
     plumeGroup.add(rMesh);
     rings.push({ mesh: rMesh, delay: i * 0.28 });
@@ -343,7 +343,7 @@ export function buildMagmaStage({ ragMaps, edgeMat }) {
         if (rg.mesh.visible) {
           const prog = rdt / 1.8;
           rg.mesh.scale.setScalar(0.5 + prog * 4.5);
-          rg.mesh.material.opacity = (1 - prog) * 0.42 * eruptFadeOut;
+          rg.mesh.material.opacity = (1 - prog) * 0.28 * eruptFadeOut;
         }
       }
 

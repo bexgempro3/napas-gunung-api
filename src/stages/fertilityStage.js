@@ -136,7 +136,7 @@ export function buildFertilityStage({ ragMaps, edgeMat }) {
   }
 
   // 4. Cut-paper Trees & Miniature Indonesian Village Houses (z = +0.52 .. +0.92)
-  const treeMat = createPaperMaterial({ color: PALETTE.foliageDeep, ragMaps });
+  const treeMat = createPaperMaterial({ color: PALETTE.foliageMid, ragMaps });
   const houseWallMat = createPaperMaterial({ color: "#F2E6D2", ragMaps });
   const roofMat = createPaperMaterial({ color: PALETTE.terracotta, ragMaps });
 
