@@ -1,0 +1,70 @@
+name: Cinecode QA
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "QA mode to execute"
+        required: true
+        default: "lookdev"
+        type: choice
+        options:
+          - lookdev
+          - qa
+          - styleref
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install system and runtime dependencies
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
+          npm install --no-audit --no-fund
+          npx playwright-core install --with-deps chromium-headless-shell
+          pip install --quiet numpy scipy soundfile
+
+      - name: Run Look-Dev stills and Asset QA
+        if: inputs.mode == 'lookdev'
+        run: |
+          node scripts/still.mjs . --plan out/lookdev/plan.json --size 720x1280 --angle swiftshader
+
+      - name: Run Audio Mix and Contact-Sheet QA
+        if: inputs.mode == 'qa'
+        run: |
+          if [ -f scripts/fetch-sfx.mjs ]; then
+            node scripts/fetch-sfx.mjs
+          fi
+          node scripts/events.mjs . --size 720x1280 --angle swiftshader --out audio/events.json
+          python3 audio/mix.py
+          node scripts/still.mjs . --plan out/qa/plan.json --size 720x1280 --angle swiftshader
+
+      - name: Generate Style Reference 2x2
+        if: inputs.mode == 'styleref'
+        run: |
+          node scripts/still.mjs . --plan out/qa/styleref-plan.json --size 720x1280 --angle swiftshader
+
+      - name: Upload QA Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-${{ inputs.mode }}
+          retention-days: 1
+          if-no-files-found: ignore
+          path: |
+            out/lookdev/*.jpg
+            out/qa/*.jpg
+            style-ref.jpg
+            audio/events.json
+            audio/mix.wav

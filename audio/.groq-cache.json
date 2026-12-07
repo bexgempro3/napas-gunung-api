@@ -1,0 +1,2021 @@
+{
+  "a131222dbf8b8aca": {
+    "data": {
+      "task": "transcribe",
+      "language": "Indonesian",
+      "duration": 112.99999744,
+      "text": " Di Indonesia, ada lebih dari 120 gunung api aktif. Dari luar kelihatan tenang. Padahal, jauh di bawah kaki kita, lantainya sedang terus bergerak. Setiap tahun, lempeng samudra yang lebih padat menyelam beberapa sentimeter ke bawah lempeng benua. Kecepatannya kira-kira sama seperti tumbuhnya kuku jari. Tapi saat menyelam ke dalam palung, batuan basah itu ikut menyeret air laut masuk menuju perut bumi yang panasnya tembus seribu derajat Nah, bagian ini sering bikin salah paham Banyak yang mengira batu meleleh hanya karena kepanasan Padahal, air dari lempeng tadi ikut terlepas, lalu menurunkan titik leleh batuan mantel di atasnya Begitu mencair, magma ini lebih ringan dari batu di sekitarnya Sehingga terus mendesak naik Magma berkumpul di kantong beberapa kilometer di bawah kawah Membawa gas terlarut bertekanan tinggi Waktu mulai naik mendekati permukaan, tekanannya turun drastis Persis seperti tutup botol soda yang baru kendor Gelembung gas mengembang cepat, mendorong seluruh koloma ke atas puncak gunung ikut mengembang menahan tekanan sebelum akhirnya pecah dan melepaskan napasnya lewat letusan abu, batu pijar, dan gelombang tekanan anehnya, jutaan orang tetap memilih tinggal di lereng gunung api alasannya ada di abu letusan itu sendiri debu vulkanik membawa mineral segar seperti fosfor, kalium, dan magnesium yang setelah disiram hujan berubah menjadi tanah paling subur bagi tanaman. Letusan ini bagian dari siklus panjang bumi, mendaur ulang kerak yang tua, lalu menumbuhkan kembali pulau tempat kita hidup.",
+      "words": [
+        {
+          "word": "Di",
+          "start": 0,
+          "end": 0.18
+        },
+        {
+          "word": "Indonesia,",
+          "start": 0.18,
+          "end": 1.44
+        },
+        {
+          "word": "ada",
+          "start": 1.44,
+          "end": 1.54
+        },
+        {
+          "word": "lebih",
+          "start": 1.54,
+          "end": 1.82
+        },
+        {
+          "word": "dari",
+          "start": 1.82,
+          "end": 2.14
+        },
+        {
+          "word": "120",
+          "start": 2.14,
+          "end": 3.18
+        },
+        {
+          "word": "gunung",
+          "start": 3.18,
+          "end": 3.54
+        },
+        {
+          "word": "api",
+          "start": 3.54,
+          "end": 3.8
+        },
+        {
+          "word": "aktif.",
+          "start": 3.8,
+          "end": 4.68
+        },
+        {
+          "word": "Dari",
+          "start": 5.38,
+          "end": 5.58
+        },
+        {
+          "word": "luar",
+          "start": 5.58,
+          "end": 5.78
+        },
+        {
+          "word": "kelihatan",
+          "start": 5.78,
+          "end": 6.14
+        },
+        {
+          "word": "tenang.",
+          "start": 6.14,
+          "end": 6.44
+        },
+        {
+          "word": "Padahal,",
+          "start": 7.4,
+          "end": 8.66
+        },
+        {
+          "word": "jauh",
+          "start": 8.66,
+          "end": 8.94
+        },
+        {
+          "word": "di",
+          "start": 8.94,
+          "end": 9.12
+        },
+        {
+          "word": "bawah",
+          "start": 9.12,
+          "end": 9.24
+        },
+        {
+          "word": "kaki",
+          "start": 9.24,
+          "end": 9.5
+        },
+        {
+          "word": "kita,",
+          "start": 9.5,
+          "end": 10.54
+        },
+        {
+          "word": "lantainya",
+          "start": 10.54,
+          "end": 10.96
+        },
+        {
+          "word": "sedang",
+          "start": 10.96,
+          "end": 11.28
+        },
+        {
+          "word": "terus",
+          "start": 11.28,
+          "end": 11.74
+        },
+        {
+          "word": "bergerak.",
+          "start": 11.74,
+          "end": 12.2
+        },
+        {
+          "word": "Setiap",
+          "start": 13.24,
+          "end": 13.42
+        },
+        {
+          "word": "tahun,",
+          "start": 13.42,
+          "end": 14.36
+        },
+        {
+          "word": "lempeng",
+          "start": 14.36,
+          "end": 14.66
+        },
+        {
+          "word": "samudra",
+          "start": 14.66,
+          "end": 15.08
+        },
+        {
+          "word": "yang",
+          "start": 15.08,
+          "end": 15.22
+        },
+        {
+          "word": "lebih",
+          "start": 15.22,
+          "end": 15.38
+        },
+        {
+          "word": "padat",
+          "start": 15.38,
+          "end": 15.78
+        },
+        {
+          "word": "menyelam",
+          "start": 15.78,
+          "end": 16.54
+        },
+        {
+          "word": "beberapa",
+          "start": 16.54,
+          "end": 16.92
+        },
+        {
+          "word": "sentimeter",
+          "start": 16.92,
+          "end": 17.4
+        },
+        {
+          "word": "ke",
+          "start": 17.4,
+          "end": 17.8
+        },
+        {
+          "word": "bawah",
+          "start": 17.8,
+          "end": 18.06
+        },
+        {
+          "word": "lempeng",
+          "start": 18.06,
+          "end": 18.42
+        },
+        {
+          "word": "benua.",
+          "start": 18.42,
+          "end": 19.16
+        },
+        {
+          "word": "Kecepatannya",
+          "start": 19.8,
+          "end": 20.36
+        },
+        {
+          "word": "kira-kira",
+          "start": 20.36,
+          "end": 21
+        },
+        {
+          "word": "sama",
+          "start": 21,
+          "end": 21.38
+        },
+        {
+          "word": "seperti",
+          "start": 21.38,
+          "end": 21.72
+        },
+        {
+          "word": "tumbuhnya",
+          "start": 21.72,
+          "end": 22.18
+        },
+        {
+          "word": "kuku",
+          "start": 22.18,
+          "end": 22.36
+        },
+        {
+          "word": "jari.",
+          "start": 22.36,
+          "end": 23.04
+        },
+        {
+          "word": "Tapi",
+          "start": 22.6,
+          "end": 23.94
+        },
+        {
+          "word": "saat",
+          "start": 23.94,
+          "end": 24.16
+        },
+        {
+          "word": "menyelam",
+          "start": 24.16,
+          "end": 24.54
+        },
+        {
+          "word": "ke",
+          "start": 24.54,
+          "end": 24.68
+        },
+        {
+          "word": "dalam",
+          "start": 24.68,
+          "end": 24.84
+        },
+        {
+          "word": "palung,",
+          "start": 24.84,
+          "end": 26.08
+        },
+        {
+          "word": "batuan",
+          "start": 26.08,
+          "end": 26.3
+        },
+        {
+          "word": "basah",
+          "start": 26.3,
+          "end": 26.66
+        },
+        {
+          "word": "itu",
+          "start": 26.66,
+          "end": 26.9
+        },
+        {
+          "word": "ikut",
+          "start": 26.9,
+          "end": 27.68
+        },
+        {
+          "word": "menyeret",
+          "start": 27.68,
+          "end": 28.08
+        },
+        {
+          "word": "air",
+          "start": 28.08,
+          "end": 28.32
+        },
+        {
+          "word": "laut",
+          "start": 28.32,
+          "end": 28.54
+        },
+        {
+          "word": "masuk",
+          "start": 28.54,
+          "end": 28.96
+        },
+        {
+          "word": "menuju",
+          "start": 28.96,
+          "end": 29.84
+        },
+        {
+          "word": "perut",
+          "start": 29.84,
+          "end": 30.16
+        },
+        {
+          "word": "bumi",
+          "start": 30.16,
+          "end": 30.46
+        },
+        {
+          "word": "yang",
+          "start": 30.46,
+          "end": 30.68
+        },
+        {
+          "word": "panasnya",
+          "start": 30.68,
+          "end": 31.16
+        },
+        {
+          "word": "tembus",
+          "start": 31.16,
+          "end": 31.82
+        },
+        {
+          "word": "seribu",
+          "start": 31.82,
+          "end": 32.32
+        },
+        {
+          "word": "derajat",
+          "start": 32.32,
+          "end": 32.78
+        },
+        {
+          "word": "Nah,",
+          "start": 33.62,
+          "end": 33.9
+        },
+        {
+          "word": "bagian",
+          "start": 33.9,
+          "end": 34.2
+        },
+        {
+          "word": "ini",
+          "start": 34.2,
+          "end": 34.58
+        },
+        {
+          "word": "sering",
+          "start": 34.58,
+          "end": 35.1
+        },
+        {
+          "word": "bikin",
+          "start": 35.1,
+          "end": 35.32
+        },
+        {
+          "word": "salah",
+          "start": 35.32,
+          "end": 35.54
+        },
+        {
+          "word": "paham",
+          "start": 35.54,
+          "end": 35.88
+        },
+        {
+          "word": "Banyak",
+          "start": 36.7,
+          "end": 36.96
+        },
+        {
+          "word": "yang",
+          "start": 36.96,
+          "end": 37.1
+        },
+        {
+          "word": "mengira",
+          "start": 37.1,
+          "end": 37.44
+        },
+        {
+          "word": "batu",
+          "start": 37.44,
+          "end": 37.78
+        },
+        {
+          "word": "meleleh",
+          "start": 37.78,
+          "end": 38.18
+        },
+        {
+          "word": "hanya",
+          "start": 38.18,
+          "end": 38.64
+        },
+        {
+          "word": "karena",
+          "start": 38.64,
+          "end": 38.92
+        },
+        {
+          "word": "kepanasan",
+          "start": 38.92,
+          "end": 39.42
+        },
+        {
+          "word": "Padahal,",
+          "start": 39.3,
+          "end": 41.58
+        },
+        {
+          "word": "air",
+          "start": 41.58,
+          "end": 41.68
+        },
+        {
+          "word": "dari",
+          "start": 41.68,
+          "end": 41.88
+        },
+        {
+          "word": "lempeng",
+          "start": 41.88,
+          "end": 42.18
+        },
+        {
+          "word": "tadi",
+          "start": 42.18,
+          "end": 42.42
+        },
+        {
+          "word": "ikut",
+          "start": 42.42,
+          "end": 42.72
+        },
+        {
+          "word": "terlepas,",
+          "start": 42.72,
+          "end": 43.8
+        },
+        {
+          "word": "lalu",
+          "start": 43.8,
+          "end": 43.9
+        },
+        {
+          "word": "menurunkan",
+          "start": 43.9,
+          "end": 44.44
+        },
+        {
+          "word": "titik",
+          "start": 44.44,
+          "end": 44.74
+        },
+        {
+          "word": "leleh",
+          "start": 44.74,
+          "end": 44.98
+        },
+        {
+          "word": "batuan",
+          "start": 44.98,
+          "end": 45.4
+        },
+        {
+          "word": "mantel",
+          "start": 45.4,
+          "end": 45.78
+        },
+        {
+          "word": "di",
+          "start": 45.78,
+          "end": 46
+        },
+        {
+          "word": "atasnya",
+          "start": 46,
+          "end": 46.36
+        },
+        {
+          "word": "Begitu",
+          "start": 47.42,
+          "end": 47.7
+        },
+        {
+          "word": "mencair,",
+          "start": 47.7,
+          "end": 48.9
+        },
+        {
+          "word": "magma",
+          "start": 48.9,
+          "end": 49.1
+        },
+        {
+          "word": "ini",
+          "start": 49.1,
+          "end": 49.26
+        },
+        {
+          "word": "lebih",
+          "start": 49.26,
+          "end": 49.44
+        },
+        {
+          "word": "ringan",
+          "start": 49.44,
+          "end": 49.84
+        },
+        {
+          "word": "dari",
+          "start": 49.84,
+          "end": 50.04
+        },
+        {
+          "word": "batu",
+          "start": 50.04,
+          "end": 50.28
+        },
+        {
+          "word": "di",
+          "start": 50.28,
+          "end": 50.44
+        },
+        {
+          "word": "sekitarnya",
+          "start": 50.44,
+          "end": 50.86
+        },
+        {
+          "word": "Sehingga",
+          "start": 51.44,
+          "end": 51.84
+        },
+        {
+          "word": "terus",
+          "start": 51.84,
+          "end": 52.4
+        },
+        {
+          "word": "mendesak",
+          "start": 52.4,
+          "end": 52.9
+        },
+        {
+          "word": "naik",
+          "start": 52.9,
+          "end": 53.14
+        },
+        {
+          "word": "Magma",
+          "start": 54.16,
+          "end": 54.5
+        },
+        {
+          "word": "berkumpul",
+          "start": 54.5,
+          "end": 54.92
+        },
+        {
+          "word": "di",
+          "start": 54.92,
+          "end": 55.08
+        },
+        {
+          "word": "kantong",
+          "start": 55.08,
+          "end": 55.58
+        },
+        {
+          "word": "beberapa",
+          "start": 55.58,
+          "end": 56.06
+        },
+        {
+          "word": "kilometer",
+          "start": 56.06,
+          "end": 56.56
+        },
+        {
+          "word": "di",
+          "start": 56.56,
+          "end": 56.82
+        },
+        {
+          "word": "bawah",
+          "start": 56.82,
+          "end": 57.02
+        },
+        {
+          "word": "kawah",
+          "start": 57.02,
+          "end": 57.34
+        },
+        {
+          "word": "Membawa",
+          "start": 58,
+          "end": 58.34
+        },
+        {
+          "word": "gas",
+          "start": 58.34,
+          "end": 58.56
+        },
+        {
+          "word": "terlarut",
+          "start": 58.56,
+          "end": 58.94
+        },
+        {
+          "word": "bertekanan",
+          "start": 58.94,
+          "end": 59.56
+        },
+        {
+          "word": "tinggi",
+          "start": 59.56,
+          "end": 59.98
+        },
+        {
+          "word": "Waktu",
+          "start": 60.98,
+          "end": 61.22
+        },
+        {
+          "word": "mulai",
+          "start": 61.22,
+          "end": 61.48
+        },
+        {
+          "word": "naik",
+          "start": 61.48,
+          "end": 61.74
+        },
+        {
+          "word": "mendekati",
+          "start": 61.74,
+          "end": 62.1
+        },
+        {
+          "word": "permukaan,",
+          "start": 62.1,
+          "end": 63.32
+        },
+        {
+          "word": "tekanannya",
+          "start": 63.32,
+          "end": 63.74
+        },
+        {
+          "word": "turun",
+          "start": 63.74,
+          "end": 64.26
+        },
+        {
+          "word": "drastis",
+          "start": 64.26,
+          "end": 64.76
+        },
+        {
+          "word": "Persis",
+          "start": 65.62,
+          "end": 65.98
+        },
+        {
+          "word": "seperti",
+          "start": 65.98,
+          "end": 66.36
+        },
+        {
+          "word": "tutup",
+          "start": 66.36,
+          "end": 66.58
+        },
+        {
+          "word": "botol",
+          "start": 66.58,
+          "end": 66.86
+        },
+        {
+          "word": "soda",
+          "start": 66.86,
+          "end": 67.16
+        },
+        {
+          "word": "yang",
+          "start": 67.16,
+          "end": 67.36
+        },
+        {
+          "word": "baru",
+          "start": 67.36,
+          "end": 67.58
+        },
+        {
+          "word": "kendor",
+          "start": 67.58,
+          "end": 67.96
+        },
+        {
+          "word": "Gelembung",
+          "start": 68.76,
+          "end": 69.08
+        },
+        {
+          "word": "gas",
+          "start": 69.08,
+          "end": 69.24
+        },
+        {
+          "word": "mengembang",
+          "start": 69.24,
+          "end": 69.6
+        },
+        {
+          "word": "cepat,",
+          "start": 69.6,
+          "end": 70.48
+        },
+        {
+          "word": "mendorong",
+          "start": 70.48,
+          "end": 71.2
+        },
+        {
+          "word": "seluruh",
+          "start": 71.2,
+          "end": 71.52
+        },
+        {
+          "word": "koloma",
+          "start": 71.52,
+          "end": 71.84
+        },
+        {
+          "word": "ke",
+          "start": 71.84,
+          "end": 72
+        },
+        {
+          "word": "atas",
+          "start": 72,
+          "end": 72.48
+        },
+        {
+          "word": "puncak",
+          "start": 72.52,
+          "end": 73.86
+        },
+        {
+          "word": "gunung",
+          "start": 73.86,
+          "end": 74.18
+        },
+        {
+          "word": "ikut",
+          "start": 74.18,
+          "end": 74.54
+        },
+        {
+          "word": "mengembang",
+          "start": 74.54,
+          "end": 75.26
+        },
+        {
+          "word": "menahan",
+          "start": 75.26,
+          "end": 75.88
+        },
+        {
+          "word": "tekanan",
+          "start": 75.88,
+          "end": 76.4
+        },
+        {
+          "word": "sebelum",
+          "start": 76.24,
+          "end": 77.36
+        },
+        {
+          "word": "akhirnya",
+          "start": 77.36,
+          "end": 77.92
+        },
+        {
+          "word": "pecah",
+          "start": 77.92,
+          "end": 79.26
+        },
+        {
+          "word": "dan",
+          "start": 80.02,
+          "end": 80.22
+        },
+        {
+          "word": "melepaskan",
+          "start": 80.22,
+          "end": 80.74
+        },
+        {
+          "word": "napasnya",
+          "start": 80.74,
+          "end": 81.22
+        },
+        {
+          "word": "lewat",
+          "start": 81.22,
+          "end": 81.48
+        },
+        {
+          "word": "letusan",
+          "start": 81.48,
+          "end": 81.86
+        },
+        {
+          "word": "abu,",
+          "start": 81.86,
+          "end": 82.86
+        },
+        {
+          "word": "batu",
+          "start": 82.86,
+          "end": 83.1
+        },
+        {
+          "word": "pijar,",
+          "start": 83.1,
+          "end": 83.9
+        },
+        {
+          "word": "dan",
+          "start": 83.9,
+          "end": 84.02
+        },
+        {
+          "word": "gelombang",
+          "start": 84.02,
+          "end": 84.58
+        },
+        {
+          "word": "tekanan",
+          "start": 84.58,
+          "end": 85.06
+        },
+        {
+          "word": "anehnya,",
+          "start": 86.44,
+          "end": 87.94
+        },
+        {
+          "word": "jutaan",
+          "start": 87.94,
+          "end": 88.18
+        },
+        {
+          "word": "orang",
+          "start": 88.18,
+          "end": 88.36
+        },
+        {
+          "word": "tetap",
+          "start": 88.36,
+          "end": 88.64
+        },
+        {
+          "word": "memilih",
+          "start": 88.64,
+          "end": 88.98
+        },
+        {
+          "word": "tinggal",
+          "start": 88.98,
+          "end": 89.32
+        },
+        {
+          "word": "di",
+          "start": 89.32,
+          "end": 89.52
+        },
+        {
+          "word": "lereng",
+          "start": 89.52,
+          "end": 89.64
+        },
+        {
+          "word": "gunung",
+          "start": 89.64,
+          "end": 89.9
+        },
+        {
+          "word": "api",
+          "start": 89.9,
+          "end": 90.3
+        },
+        {
+          "word": "alasannya",
+          "start": 91.2,
+          "end": 91.88
+        },
+        {
+          "word": "ada",
+          "start": 91.88,
+          "end": 92.74
+        },
+        {
+          "word": "di",
+          "start": 92.74,
+          "end": 92.92
+        },
+        {
+          "word": "abu",
+          "start": 92.92,
+          "end": 93.08
+        },
+        {
+          "word": "letusan",
+          "start": 93.08,
+          "end": 93.34
+        },
+        {
+          "word": "itu",
+          "start": 93.34,
+          "end": 93.56
+        },
+        {
+          "word": "sendiri",
+          "start": 93.56,
+          "end": 93.94
+        },
+        {
+          "word": "debu",
+          "start": 94.86,
+          "end": 95.08
+        },
+        {
+          "word": "vulkanik",
+          "start": 95.08,
+          "end": 95.56
+        },
+        {
+          "word": "membawa",
+          "start": 95.56,
+          "end": 95.88
+        },
+        {
+          "word": "mineral",
+          "start": 95.88,
+          "end": 96.24
+        },
+        {
+          "word": "segar",
+          "start": 96.24,
+          "end": 96.6
+        },
+        {
+          "word": "seperti",
+          "start": 96.6,
+          "end": 96.94
+        },
+        {
+          "word": "fosfor,",
+          "start": 96.94,
+          "end": 97.96
+        },
+        {
+          "word": "kalium,",
+          "start": 97.96,
+          "end": 98.58
+        },
+        {
+          "word": "dan",
+          "start": 98.58,
+          "end": 98.76
+        },
+        {
+          "word": "magnesium",
+          "start": 98.76,
+          "end": 99.04
+        },
+        {
+          "word": "yang",
+          "start": 99.08,
+          "end": 99.94
+        },
+        {
+          "word": "setelah",
+          "start": 99.94,
+          "end": 100.3
+        },
+        {
+          "word": "disiram",
+          "start": 100.3,
+          "end": 100.62
+        },
+        {
+          "word": "hujan",
+          "start": 100.62,
+          "end": 101.1
+        },
+        {
+          "word": "berubah",
+          "start": 101.1,
+          "end": 101.92
+        },
+        {
+          "word": "menjadi",
+          "start": 101.92,
+          "end": 102.2
+        },
+        {
+          "word": "tanah",
+          "start": 102.2,
+          "end": 102.48
+        },
+        {
+          "word": "paling",
+          "start": 102.48,
+          "end": 102.78
+        },
+        {
+          "word": "subur",
+          "start": 102.78,
+          "end": 103.18
+        },
+        {
+          "word": "bagi",
+          "start": 103.18,
+          "end": 103.44
+        },
+        {
+          "word": "tanaman.",
+          "start": 103.44,
+          "end": 103.86
+        },
+        {
+          "word": "Letusan",
+          "start": 105.56,
+          "end": 105.84
+        },
+        {
+          "word": "ini",
+          "start": 105.84,
+          "end": 106.06
+        },
+        {
+          "word": "bagian",
+          "start": 106.06,
+          "end": 106.42
+        },
+        {
+          "word": "dari",
+          "start": 106.42,
+          "end": 106.64
+        },
+        {
+          "word": "siklus",
+          "start": 106.64,
+          "end": 106.88
+        },
+        {
+          "word": "panjang",
+          "start": 106.88,
+          "end": 107.24
+        },
+        {
+          "word": "bumi,",
+          "start": 107.24,
+          "end": 107.64
+        },
+        {
+          "word": "mendaur",
+          "start": 108.58,
+          "end": 108.8
+        },
+        {
+          "word": "ulang",
+          "start": 108.8,
+          "end": 109.1
+        },
+        {
+          "word": "kerak",
+          "start": 109.1,
+          "end": 109.36
+        },
+        {
+          "word": "yang",
+          "start": 109.36,
+          "end": 109.54
+        },
+        {
+          "word": "tua,",
+          "start": 109.54,
+          "end": 110.32
+        },
+        {
+          "word": "lalu",
+          "start": 110.66,
+          "end": 110.8
+        },
+        {
+          "word": "menumbuhkan",
+          "start": 110.8,
+          "end": 111.26
+        },
+        {
+          "word": "kembali",
+          "start": 111.26,
+          "end": 111.62
+        },
+        {
+          "word": "pulau",
+          "start": 111.62,
+          "end": 111.9
+        },
+        {
+          "word": "tempat",
+          "start": 111.9,
+          "end": 112.14
+        },
+        {
+          "word": "kita",
+          "start": 112.14,
+          "end": 112.36
+        },
+        {
+          "word": "hidup.",
+          "start": 112.36,
+          "end": 112.64
+        }
+      ],
+      "segments": [
+        {
+          "id": 0,
+          "seek": 0,
+          "start": 0,
+          "end": 4.2,
+          "text": " Di Indonesia, ada lebih dari 120 gunung api aktif.",
+          "tokens": [
+            50365,
+            8789,
+            16879,
+            11,
+            11063,
+            20451,
+            15597,
+            10411,
+            3874,
+            1063,
+            1882,
+            72,
+            13680,
+            351,
+            13,
+            50575
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.123890415,
+          "compression_ratio": 1.4926108,
+          "no_speech_prob": 0.001958847
+        },
+        {
+          "id": 1,
+          "seek": 0,
+          "start": 5.3599997,
+          "end": 6.46,
+          "text": " Dari luar kelihatan tenang.",
+          "tokens": [
+            50633,
+            413,
+            3504,
+            10438,
+            289,
+            803,
+            2081,
+            15178,
+            282,
+            2064,
+            656,
+            13,
+            50688
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.123890415,
+          "compression_ratio": 1.4926108,
+          "no_speech_prob": 0.001958847
+        },
+        {
+          "id": 2,
+          "seek": 0,
+          "start": 7.3599997,
+          "end": 12.24,
+          "text": " Padahal, jauh di bawah kaki kita, lantainya sedang terus bergerak.",
+          "tokens": [
+            50733,
+            18691,
+            545,
+            304,
+            11,
+            361,
+            1459,
+            71,
+            1026,
+            40463,
+            545,
+            350,
+            7421,
+            8965,
+            11,
+            287,
+            394,
+            491,
+            3016,
+            9643,
+            656,
+            35977,
+            5948,
+            1321,
+            514,
+            13,
+            50977
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.123890415,
+          "compression_ratio": 1.4926108,
+          "no_speech_prob": 0.001958847
+        },
+        {
+          "id": 3,
+          "seek": 0,
+          "start": 13.16,
+          "end": 18.72,
+          "text": " Setiap tahun, lempeng samudra yang lebih padat menyelam beberapa sentimeter ke bawah lempeng benua.",
+          "tokens": [
+            51023,
+            8928,
+            72,
+            569,
+            34656,
+            11,
+            7495,
+            79,
+            1501,
+            3247,
+            532,
+            424,
+            5581,
+            20451,
+            6887,
+            267,
+            46975,
+            338,
+            335,
+            40069,
+            7961,
+            2279,
+            9685,
+            803,
+            40463,
+            545,
+            7495,
+            79,
+            1501,
+            3271,
+            4398,
+            13,
+            51301
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.123890415,
+          "compression_ratio": 1.4926108,
+          "no_speech_prob": 0.001958847
+        },
+        {
+          "id": 4,
+          "seek": 0,
+          "start": 19.76,
+          "end": 22.6,
+          "text": " Kecepatannya kira-kira sama seperti tumbuhnya kuku jari.",
+          "tokens": [
+            51353,
+            3189,
+            384,
+            11584,
+            24225,
+            350,
+            4271,
+            12,
+            74,
+            4271,
+            17768,
+            28693,
+            42994,
+            3232,
+            7457,
+            350,
+            24164,
+            361,
+            3504,
+            13,
+            51495
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.123890415,
+          "compression_ratio": 1.4926108,
+          "no_speech_prob": 0.001958847
+        },
+        {
+          "id": 5,
+          "seek": 2260,
+          "start": 22.6,
+          "end": 32.84,
+          "text": " Tapi saat menyelam ke dalam palung, batuan basah itu ikut menyeret air laut masuk menuju perut bumi yang panasnya tembus seribu derajat",
+          "tokens": [
+            50365,
+            25386,
+            23369,
+            46975,
+            338,
+            335,
+            803,
+            23063,
+            3984,
+            1063,
+            11,
+            7362,
+            6139,
+            987,
+            545,
+            9032,
+            4320,
+            325,
+            1706,
+            7224,
+            302,
+            1988,
+            44330,
+            42364,
+            1706,
+            45652,
+            680,
+            325,
+            13309,
+            72,
+            5581,
+            2462,
+            296,
+            7457,
+            1383,
+            21441,
+            816,
+            897,
+            84,
+            1163,
+            1805,
+            267,
+            50877
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.099725135,
+          "compression_ratio": 1.627451,
+          "no_speech_prob": 0.00077962875
+        },
+        {
+          "id": 6,
+          "seek": 2260,
+          "start": 32.84,
+          "end": 35.88,
+          "text": " Nah, bagian ini sering bikin salah paham",
+          "tokens": [
+            50877,
+            13933,
+            11,
+            3411,
+            952,
+            7408,
+            816,
+            278,
+            26730,
+            259,
+            41688,
+            280,
+            545,
+            335,
+            51029
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.099725135,
+          "compression_ratio": 1.627451,
+          "no_speech_prob": 0.00077962875
+        },
+        {
+          "id": 7,
+          "seek": 2260,
+          "start": 35.88,
+          "end": 39.44,
+          "text": " Banyak yang mengira batu meleleh hanya karena kepanasan",
+          "tokens": [
+            51029,
+            363,
+            23031,
+            5581,
+            15330,
+            4271,
+            7362,
+            84,
+            385,
+            306,
+            14557,
+            46291,
+            27173,
+            803,
+            6040,
+            40336,
+            51207
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.099725135,
+          "compression_ratio": 1.627451,
+          "no_speech_prob": 0.00077962875
+        },
+        {
+          "id": 8,
+          "seek": 2260,
+          "start": 39.44,
+          "end": 46.42,
+          "text": " Padahal, air dari lempeng tadi ikut terlepas, lalu menurunkan titik leleh batuan mantel di atasnya",
+          "tokens": [
+            51207,
+            18691,
+            545,
+            304,
+            11,
+            1988,
+            15597,
+            7495,
+            79,
+            1501,
+            42953,
+            4320,
+            325,
+            1796,
+            306,
+            20990,
+            11,
+            287,
+            4929,
+            1706,
+            374,
+            3197,
+            282,
+            3459,
+            1035,
+            476,
+            14557,
+            7362,
+            6139,
+            10845,
+            338,
+            1026,
+            412,
+            296,
+            7457,
+            51556
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.099725135,
+          "compression_ratio": 1.627451,
+          "no_speech_prob": 0.00077962875
+        },
+        {
+          "id": 9,
+          "seek": 4642,
+          "start": 46.42,
+          "end": 50.899998,
+          "text": " Begitu mencair, magma ini lebih ringan dari batu di sekitarnya",
+          "tokens": [
+            50365,
+            879,
+            70,
+            6380,
+            1706,
+            496,
+            347,
+            11,
+            2258,
+            1696,
+            7408,
+            20451,
+            4875,
+            282,
+            15597,
+            7362,
+            84,
+            1026,
+            17215,
+            270,
+            38039,
+            50589
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.11646251,
+          "compression_ratio": 1.5905173,
+          "no_speech_prob": 0.00069379807
+        },
+        {
+          "id": 10,
+          "seek": 4642,
+          "start": 50.899998,
+          "end": 53.179996,
+          "text": " Sehingga terus mendesak naik",
+          "tokens": [
+            50589,
+            1100,
+            571,
+            3680,
+            35977,
+            31161,
+            279,
+            514,
+            1667,
+            1035,
+            50703
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.11646251,
+          "compression_ratio": 1.5905173,
+          "no_speech_prob": 0.00069379807
+        },
+        {
+          "id": 11,
+          "seek": 4642,
+          "start": 53.179996,
+          "end": 57.379997,
+          "text": " Magma berkumpul di kantong beberapa kilometer di bawah kawah",
+          "tokens": [
+            50703,
+            6395,
+            1696,
+            5948,
+            74,
+            1420,
+            425,
+            1026,
+            44055,
+            556,
+            40069,
+            7961,
+            33795,
+            1026,
+            40463,
+            545,
+            350,
+            1607,
+            545,
+            50913
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.11646251,
+          "compression_ratio": 1.5905173,
+          "no_speech_prob": 0.00069379807
+        },
+        {
+          "id": 12,
+          "seek": 4642,
+          "start": 57.379997,
+          "end": 59.999996,
+          "text": " Membawa gas terlarut bertekanan tinggi",
+          "tokens": [
+            50913,
+            8731,
+            65,
+            10449,
+            4211,
+            1796,
+            2200,
+            325,
+            50098,
+            916,
+            29915,
+            17922,
+            7834,
+            51044
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.11646251,
+          "compression_ratio": 1.5905173,
+          "no_speech_prob": 0.00069379807
+        },
+        {
+          "id": 13,
+          "seek": 4642,
+          "start": 59.999996,
+          "end": 64.82,
+          "text": " Waktu mulai naik mendekati permukaan, tekanannya turun drastis",
+          "tokens": [
+            51044,
+            343,
+            37535,
+            14077,
+            1301,
+            1667,
+            1035,
+            31161,
+            916,
+            6908,
+            4784,
+            13599,
+            282,
+            11,
+            535,
+            5225,
+            24225,
+            3243,
+            409,
+            1224,
+            525,
+            271,
+            51285
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.11646251,
+          "compression_ratio": 1.5905173,
+          "no_speech_prob": 0.00069379807
+        },
+        {
+          "id": 14,
+          "seek": 4642,
+          "start": 64.82,
+          "end": 68,
+          "text": " Persis seperti tutup botol soda yang baru kendor",
+          "tokens": [
+            51285,
+            14006,
+            271,
+            28693,
+            3672,
+            1010,
+            10592,
+            401,
+            17192,
+            5581,
+            36171,
+            17016,
+            284,
+            51444
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.11646251,
+          "compression_ratio": 1.5905173,
+          "no_speech_prob": 0.00069379807
+        },
+        {
+          "id": 15,
+          "seek": 4642,
+          "start": 68,
+          "end": 72.52,
+          "text": " Gelembung gas mengembang cepat, mendorong seluruh koloma ke atas",
+          "tokens": [
+            51444,
+            2876,
+            306,
+            2504,
+            1063,
+            4211,
+            1706,
+            432,
+            2504,
+            656,
+            45026,
+            267,
+            11,
+            31161,
+            284,
+            556,
+            5851,
+            374,
+            3232,
+            17818,
+            6440,
+            803,
+            412,
+            296,
+            51670
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.11646251,
+          "compression_ratio": 1.5905173,
+          "no_speech_prob": 0.00069379807
+        },
+        {
+          "id": 16,
+          "seek": 7252,
+          "start": 72.52,
+          "end": 76.46,
+          "text": " puncak gunung ikut mengembang menahan tekanan",
+          "tokens": [
+            50365,
+            4468,
+            27481,
+            3874,
+            1063,
+            4320,
+            325,
+            1706,
+            432,
+            2504,
+            656,
+            1706,
+            21436,
+            535,
+            5225,
+            282,
+            50562
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.13337347,
+          "compression_ratio": 1.6548223,
+          "no_speech_prob": 0.030410767
+        },
+        {
+          "id": 17,
+          "seek": 7252,
+          "start": 76.46,
+          "end": 79.5,
+          "text": " sebelum akhirnya pecah",
+          "tokens": [
+            50562,
+            46122,
+            449,
+            49843,
+            7457,
+            520,
+            496,
+            71,
+            50714
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.13337347,
+          "compression_ratio": 1.6548223,
+          "no_speech_prob": 0.030410767
+        },
+        {
+          "id": 18,
+          "seek": 7252,
+          "start": 79.5,
+          "end": 85.439995,
+          "text": " dan melepaskan napasnya lewat letusan abu, batu pijar, dan gelombang tekanan",
+          "tokens": [
+            50714,
+            3277,
+            385,
+            306,
+            79,
+            3863,
+            282,
+            9296,
+            296,
+            7457,
+            476,
+            44824,
+            718,
+            39634,
+            410,
+            84,
+            11,
+            7362,
+            84,
+            280,
+            1718,
+            289,
+            11,
+            3277,
+            4087,
+            3548,
+            656,
+            535,
+            5225,
+            282,
+            51011
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.13337347,
+          "compression_ratio": 1.6548223,
+          "no_speech_prob": 0.030410767
+        },
+        {
+          "id": 19,
+          "seek": 7252,
+          "start": 85.439995,
+          "end": 90.46,
+          "text": " anehnya, jutaan orang tetap memilih tinggal di lereng gunung api",
+          "tokens": [
+            51011,
+            364,
+            13301,
+            7457,
+            11,
+            361,
+            12093,
+            282,
+            17481,
+            23319,
+            569,
+            1334,
+            2312,
+            71,
+            17922,
+            9800,
+            1026,
+            32068,
+            1501,
+            3874,
+            1063,
+            1882,
+            72,
+            51262
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.13337347,
+          "compression_ratio": 1.6548223,
+          "no_speech_prob": 0.030410767
+        },
+        {
+          "id": 20,
+          "seek": 7252,
+          "start": 90.46,
+          "end": 93.939995,
+          "text": " alasannya ada di abu letusan itu sendiri",
+          "tokens": [
+            51262,
+            419,
+            296,
+            24225,
+            11063,
+            1026,
+            410,
+            84,
+            718,
+            39634,
+            9032,
+            39536,
+            51436
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.13337347,
+          "compression_ratio": 1.6548223,
+          "no_speech_prob": 0.030410767
+        },
+        {
+          "id": 21,
+          "seek": 7252,
+          "start": 94.299995,
+          "end": 99.079994,
+          "text": " debu vulkanik membawa mineral segar seperti fosfor, kalium, dan magnesium",
+          "tokens": [
+            51454,
+            3001,
+            84,
+            7452,
+            5225,
+            1035,
+            27942,
+            10449,
+            21630,
+            369,
+            2976,
+            28693,
+            283,
+            329,
+            2994,
+            11,
+            7788,
+            2197,
+            11,
+            3277,
+            32950,
+            51693
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.13337347,
+          "compression_ratio": 1.6548223,
+          "no_speech_prob": 0.030410767
+        },
+        {
+          "id": 22,
+          "seek": 9908,
+          "start": 99.079994,
+          "end": 103.85999,
+          "text": " yang setelah disiram hujan berubah menjadi tanah paling subur bagi tanaman.",
+          "tokens": [
+            50365,
+            5581,
+            992,
+            338,
+            545,
+            717,
+            40359,
+            2137,
+            14763,
+            5948,
+            836,
+            545,
+            39964,
+            7603,
+            545,
+            49626,
+            23519,
+            3411,
+            72,
+            7603,
+            6147,
+            13,
+            50604
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.11942643,
+          "compression_ratio": 1.4460431,
+          "no_speech_prob": 0.0023593903
+        },
+        {
+          "id": 23,
+          "seek": 9908,
+          "start": 105.52,
+          "end": 107.63999,
+          "text": " Letusan ini bagian dari siklus panjang bumi,",
+          "tokens": [
+            50687,
+            961,
+            39634,
+            7408,
+            3411,
+            952,
+            15597,
+            262,
+            1035,
+            3063,
+            2462,
+            26925,
+            13309,
+            72,
+            11,
+            50793
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.11942643,
+          "compression_ratio": 1.4460431,
+          "no_speech_prob": 0.0023593903
+        },
+        {
+          "id": 24,
+          "seek": 9908,
+          "start": 108.52,
+          "end": 109.84,
+          "text": " mendaur ulang kerak yang tua,",
+          "tokens": [
+            50837,
+            31161,
+            3463,
+            20352,
+            656,
+            19377,
+            514,
+            5581,
+            33578,
+            11,
+            50903
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.11942643,
+          "compression_ratio": 1.4460431,
+          "no_speech_prob": 0.0023593903
+        },
+        {
+          "id": 25,
+          "seek": 9908,
+          "start": 110.59999,
+          "end": 112.67999,
+          "text": " lalu menumbuhkan kembali pulau tempat kita hidup.",
+          "tokens": [
+            50941,
+            287,
+            4929,
+            1706,
+            2860,
+            3232,
+            5225,
+            803,
+            2504,
+            5103,
+            8331,
+            1459,
+            1383,
+            11584,
+            8965,
+            16253,
+            1010,
+            13,
+            51045
+          ],
+          "temperature": 0,
+          "avg_logprob": -0.11942643,
+          "compression_ratio": 1.4460431,
+          "no_speech_prob": 0.0023593903
+        }
+      ],
+      "x_groq": {
+        "id": "req_01m98ac5cbe8gtcdnzgasptm9y"
+      }
+    },
+    "model": "whisper-large-v3"
+  }
+}

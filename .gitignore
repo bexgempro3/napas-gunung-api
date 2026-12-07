@@ -1,0 +1,11 @@
+node_modules/
+.sfx-cache/
+out/*.mp4
+out/lookdev/*.jpg
+out/qa/*.jpg
+out/qa/frames/
+style-ref.jpg
+audio/mix.wav
+audio/events.json
+__pycache__/
+*.pyc

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Napas Gunung Api &amp; Lempeng Tektonik — 2.5D Edukasi</title>
+  <style>
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      src: url("./assets/fonts/PlusJakartaSans-Medium.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      src: url("./assets/fonts/PlusJakartaSans-Bold.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      src: url("./assets/fonts/PlusJakartaSans-ExtraBold.woff2") format("woff2");
+      font-weight: 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("./assets/fonts/JetBrainsMono-SemiBold.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #EFE4D0;
+    }
+    #stage {
+      position: relative;
+      width: 720px;
+      height: 1280px;
+    }
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 720px;
+      height: 1280px;
+      display: block;
+    }
+    #hud { pointer-events: none; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js",
+        "three/addons/": "/node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl" width="720" height="1280"></canvas>
+    <canvas id="hud" width="720" height="1280"></canvas>
+  </div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+    import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+    import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+    import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+
+    import { FORMAT, PALETTE } from "./src/palette.js";
+    import { clamp, lerp, seg, smoothstep } from "./src/math.js";
+    import { createRagMaps, createTabletopTexture } from "./src/textures.js";
+    import { createCoreEdgeMaterial, createPaperMaterial } from "./src/paperMesh.js";
+    import { buildBookStage } from "./src/stages/bookStage.js";
+    import { buildTectonicStage } from "./src/stages/tectonicStage.js";
+    import { buildMagmaStage } from "./src/stages/magmaStage.js";
+    import { buildFertilityStage } from "./src/stages/fertilityStage.js";
+    import { EVENTS, FILM_DUR, parseVtt } from "./src/timeline.js";
+    import { evaluateCamera } from "./src/camera.js";
+    import { renderHud } from "./src/hud.js";
+
+    async function init() {
+      await document.fonts.ready;
+      const vttResp = await fetch("./audio/subtitles.vtt");
+      const vttText = vttResp.ok ? await vttResp.text() : "";
+      const captions = parseVtt(vttText);
+
+      const glCanvas = document.getElementById("gl");
+      const hudCanvas = document.getElementById("hud");
+      const hudCtx = hudCanvas.getContext("2d");
+
+      const renderer = new THREE.WebGLRenderer({
+        canvas: glCanvas,
+        antialias: true,
+        powerPreference: "high-performance",
+      });
+      renderer.setSize(FORMAT.width, FORMAT.height, false);
+      renderer.setPixelRatio(1);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.06;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      const scene = new THREE.Scene();
+      const skyColor = new THREE.Color(PALETTE.skyLight);
+      const subColor = new THREE.Color("#1C191C");
+      const warmEndColor = new THREE.Color("#F3E5CE");
+      scene.background = skyColor.clone();
+      const fog = new THREE.FogExp2(PALETTE.skyLight, 0.02);
+      scene.fog = fog;
+
+      const camera = new THREE.PerspectiveCamera(42, FORMAT.width / FORMAT.height, 0.1, 45);
+      camera.position.set(0.35, 1.35, 7.2);
+
+      // Post-processing pipeline (HDR MSAA -> selective UnrealBloom -> OutputPass)
+      const rt = new THREE.WebGLRenderTarget(FORMAT.width, FORMAT.height, {
+        type: THREE.HalfFloatType,
+        samples: 4,
+      });
+      const composer = new EffectComposer(renderer, rt);
+      composer.addPass(new RenderPass(scene, camera));
+      const bloomPass = new UnrealBloomPass(
+        new THREE.Vector2(FORMAT.width, FORMAT.height),
+        0.24,
+        0.42,
+        1.06
+      );
+      composer.addPass(bloomPass);
+      composer.addPass(new OutputPass());
+
+      // Museum 3-Point Lighting
+      const hemi = new THREE.HemisphereLight("#DCE8F2", "#6A5542", 0.95);
+      scene.add(hemi);
+
+      const keyLight = new THREE.DirectionalLight("#FFF2DC", 2.15);
+      keyLight.position.set(-4.2, 8.2, 6.4);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(2048, 2048);
+      keyLight.shadow.camera.near = 1;
+      keyLight.shadow.camera.far = 22;
+      keyLight.shadow.camera.left = -4.5;
+      keyLight.shadow.camera.right = 4.5;
+      keyLight.shadow.camera.top = 5.5;
+      keyLight.shadow.camera.bottom = -5.5;
+      keyLight.shadow.bias = -0.0004;
+      keyLight.shadow.normalBias = 0.025;
+      scene.add(keyLight);
+
+      const rimLight = new THREE.DirectionalLight("#FFE0B2", 0.72);
+      rimLight.position.set(4.8, 3.6, -3.5);
+      scene.add(rimLight);
+
+      // Shared Procedural Materials & Tabletop Desk
+      const ragMaps = createRagMaps(101);
+      const edgeMat = createCoreEdgeMaterial(ragMaps, PALETTE.paperEdge);
+
+      const tabletopMat = createPaperMaterial({
+        map: createTabletopTexture(202),
+        ragMaps,
+        roughness: 0.92,
+      });
+      const tabletop = new THREE.Mesh(new THREE.PlaneGeometry(18, 18), tabletopMat);
+      tabletop.rotation.x = -Math.PI * 0.5;
+      tabletop.position.set(0, -0.005, 0);
+      tabletop.receiveShadow = true;
+      scene.add(tabletop);
+
+      // Build Modular 2.5D Stages
+      const bookStage = buildBookStage({ ragMaps, edgeMat });
+      const tectonicStage = buildTectonicStage({ ragMaps, edgeMat });
+      const magmaStage = buildMagmaStage({ ragMaps, edgeMat });
+      const fertilityStage = buildFertilityStage({ ragMaps, edgeMat });
+      scene.add(bookStage.root, tectonicStage.root, magmaStage.root, fertilityStage.root);
+
+      const bgColorTmp = new THREE.Color();
+
+      function applyEnvironmentForTime(t) {
+        const subBlend =
+          smoothstep(seg(t, 13.0, 16.5)) * (1 - smoothstep(seg(t, 82.0, 88.0)));
+        const warmBlend = smoothstep(seg(t, 96.0, 104.0)) * (1 - smoothstep(seg(t, 106.0, 110.0)));
+        bgColorTmp.copy(skyColor).lerp(subColor, subBlend * 0.9).lerp(warmEndColor, warmBlend * 0.45);
+        scene.background.copy(bgColorTmp);
+        fog.color.copy(bgColorTmp);
+        fog.density = lerp(0.018, 0.012, subBlend);
+
+        keyLight.intensity = lerp(2.15, 1.35, subBlend) + warmBlend * 0.25;
+        hemi.intensity = lerp(0.95, 0.62, subBlend) + warmBlend * 0.15;
+        tabletop.visible = t < 13.8;
+      }
+
+      window.DUR = FILM_DUR;
+      window.EV = EVENTS;
+
+      window.render = (t) => {
+        const sec = clamp(Number(t) || 0, 0, FILM_DUR);
+        applyEnvironmentForTime(sec);
+        bookStage.update(sec);
+        tectonicStage.update(sec);
+        magmaStage.update(sec);
+        fertilityStage.update(sec);
+        evaluateCamera(sec, camera);
+        composer.render();
+        renderHud(hudCtx, sec, { captions });
+      };
+
+      window.renderAsset = (asset, view = "three-quarter") => {
+        scene.background.set("#F0E8DA");
+        fog.density = 0;
+        keyLight.intensity = 2.0;
+        hemi.intensity = 1.05;
+        tabletop.visible = asset === "archipelago" || asset === "terraces";
+
+        bookStage.root.visible = asset === "archipelago";
+        tectonicStage.root.visible = asset === "subduction";
+        magmaStage.root.visible = asset === "magma";
+        fertilityStage.root.visible = asset === "terraces";
+
+        if (asset === "archipelago") bookStage.update(3.0, { assetMode: true });
+        if (asset === "subduction") tectonicStage.update(30.0, { assetMode: true });
+        if (asset === "magma") magmaStage.update(65.0, { assetMode: true });
+        if (asset === "terraces") fertilityStage.update(104.0, { assetMode: true });
+
+        const targetY =
+          asset === "subduction" ? -2.0 : asset === "magma" ? 0.4 : 0.85;
+        const dist = asset === "subduction" ? 7.2 : 5.6;
+        const viewOffsets = {
+          front: [0, targetY + 0.15, dist],
+          "three-quarter": [dist * 0.46, targetY + 0.9, dist * 0.88],
+          side: [dist * 0.92, targetY + 0.35, dist * 0.22],
+          detail: [0.35, targetY + 0.25, dist * 0.56],
+        };
+        const p = viewOffsets[view] || viewOffsets["three-quarter"];
+        camera.position.set(p[0], p[1], p[2]);
+        camera.fov = 40;
+        camera.updateProjectionMatrix();
+        camera.lookAt(0, targetY, 0);
+        composer.render();
+        renderHud(hudCtx, 0, { assetMode: true });
+      };
+
+      window.render(0);
+      window.READY = true;
+    }
+
+    init().catch((err) => {
+      console.error("Init failed:", err);
+      throw err;
+    });
+  </script>
+</body>
+</html>

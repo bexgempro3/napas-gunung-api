@@ -1,0 +1,35 @@
+{
+  "voice": "Charon",
+  "lang": "id",
+  "defaultStyle": "conversational, crisp Indonesian science explainer",
+  "scenes": [
+    {
+      "style": "hook, intriguing calm pace",
+      "text": "Di Indonesia ada lebih dari seratus dua puluh gunung api aktif. <short pause> Dari luar kelihatan tenang. Padahal jauh di bawah kaki kita, lantainya sedang terus bergerak."
+    },
+    {
+      "style": "clear, steady narrative pace",
+      "text": "Setiap tahun, lempeng samudra yang lebih padat menyelam beberapa sentimeter ke bawah lempeng benua. <short pause> Kecepatannya kira-kira sama seperti tumbuhnya kuku jari. <short pause> Tapi saat menyelam ke dalam palung, batuan basah itu ikut menyeret air laut masuk menuju perut bumi yang panasnya tembus seribu derajat."
+    },
+    {
+      "style": "curious, explanatory tone",
+      "text": "Nah, bagian ini sering bikin salah paham. <short pause> Banyak yang mengira batu meleleh hanya karena kepanasan. Padahal, air dari lempeng tadi ikut terlepas, lalu menurunkan titik leleh batuan mantel di atasnya. <short pause> Begitu mencair, magma ini lebih ringan dari batu di sekitarnya, sehingga terus mendesak naik."
+    },
+    {
+      "style": "building momentum, focused",
+      "text": "Magma berkumpul di kantong beberapa kilometer di bawah kawah, membawa gas terlarut bertekanan tinggi. <short pause> Waktu mulai naik mendekati permukaan, tekanannya turun drastis. <short pause> Persis seperti tutup botol soda yang baru kendur—gelembung gas mengembang cepat, mendorong seluruh kolom magma ke atas."
+    },
+    {
+      "style": "tense build then sudden release",
+      "text": "Puncak gunung ikut mengembang menahan tekanan, sebelum akhirnya pecah... <long pause> dan melepaskan napasnya lewat letusan abu, batu pijar, dan gelombang tekanan."
+    },
+    {
+      "style": "warm, thoughtful recovery",
+      "text": "Anehnya, jutaan orang tetap memilih tinggal di lereng gunung api. <short pause> Alasannya ada di abu letusan itu sendiri. <short pause> Debu vulkanik membawa mineral segar seperti fosfor, kalium, dan magnesium—yang setelah disiram hujan berubah menjadi tanah paling subur bagi tanaman."
+    },
+    {
+      "style": "calm, grounded closing",
+      "text": "Letusan ini bagian dari siklus panjang bumi. <short pause> Mendaur ulang kerak yang tua, lalu menumbuhkan kembali pulau tempat kita hidup."
+    }
+  ]
+}

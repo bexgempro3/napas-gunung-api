@@ -1,0 +1,29 @@
+{
+  "size": "720x1280",
+  "lookdev": {
+    "out": "out/lookdev",
+    "frames": [3.2, 22.0, 45.5, 68.0, 81.2, 103.8]
+  },
+  "assets": [
+    {
+      "asset": "archipelago",
+      "sheet": "out/lookdev/assets-archipelago.jpg",
+      "views": ["front", "three-quarter", "side", "detail"]
+    },
+    {
+      "asset": "subduction",
+      "sheet": "out/lookdev/assets-subduction.jpg",
+      "views": ["front", "three-quarter", "side", "detail"]
+    },
+    {
+      "asset": "magma",
+      "sheet": "out/lookdev/assets-magma.jpg",
+      "views": ["front", "three-quarter", "side", "detail"]
+    },
+    {
+      "asset": "terraces",
+      "sheet": "out/lookdev/assets-terraces.jpg",
+      "views": ["front", "three-quarter", "side", "detail"]
+    }
+  ]
+}
